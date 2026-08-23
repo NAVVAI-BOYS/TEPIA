@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last 20% Check &middot; Tepia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#27244E; --ink2:#2D2B27; --paper:#FFFFFF; --wash:#F6F7FB; --wash2:#EEF0F8;
+  --sky:#7FCEE6; --skyd:#1B7391; --pink:#E389BD; --pinkd:#A33874;
+  --purple:#8D86D8; --purpled:#564CB4; --yellow:#E5C262; --yellowd:#87610D;
+  --green:#91C782; --greend:#3A7530; --orange:#DF8D5B; --oranged:#AC541C;
+  --line:#E2E3EE; --line2:#CFD1E3; --mut:#5D5C74;
+  --disp:'Outfit','Trebuchet MS',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --rad:18px; --shadow:0 2px 0 rgba(39,36,78,.05), 0 12px 34px -18px rgba(39,36,78,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--disp);color:var(--ink);margin:0 0 .4em;line-height:1.14;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,58px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+h4{font-size:15px;font-weight:700}
+p{margin:0 0 .85em}
+a{color:var(--purpled)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.narrow{max-width:880px;margin:0 auto;padding:0 22px}
+.kick{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--purpled);margin:0 0 10px}
+.kick.g{color:var(--greend)} .kick.o{color:var(--oranged)} .kick.s{color:var(--skyd)} .kick.p{color:var(--pinkd)} .kick.y{color:var(--yellowd)}
+.mut{color:var(--mut)}
+.sm{font-size:13.5px;line-height:1.6}
+.xs{font-size:12.5px;line-height:1.55}
+.hide{display:none !important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.logo{width:104px;height:43px;background-color:var(--ink);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:left center;mask-position:left center;flex:none;font-size:0;color:transparent}
+.topname{font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink);border-left:1px solid var(--line2);padding-left:16px;line-height:1.2}
+.topname span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.topsp{flex:1}
+.cur{display:flex;gap:2px;background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:3px}
+.cur button{border:0;background:transparent;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--mut);padding:5px 10px;border-radius:999px;cursor:pointer}
+.cur button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--purple);color:#fff;font-family:var(--disp);font-weight:700;font-size:15px;padding:13px 26px;cursor:pointer;text-decoration:none;transition:transform .12s ease, filter .12s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn.alt{background:var(--wash);color:var(--ink);border:1px solid var(--line2)}
+.btn.gr{background:var(--green);color:#173F10}
+.btn.nv{background:var(--ink)}
+.btn.sm2{font-size:13.5px;padding:10px 18px}
+
+/* hero */
+.hero{padding:54px 0 10px;overflow:hidden}
+.herogrid{display:grid;grid-template-columns:1.02fr 1fr;gap:44px;align-items:center}
+@media(max-width:900px){.herogrid{grid-template-columns:1fr;gap:26px}}
+.hlead{font-size:18px;line-height:1.6;color:var(--ink2);max-width:44ch}
+.hbullets{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:9px}
+.hbullets li{position:relative;padding-left:28px;font-size:15px}
+.hbullets li:before{content:"";position:absolute;left:0;top:7px;width:15px;height:15px;border-radius:5px;background:var(--sky)}
+.hbullets li:nth-child(2):before{background:var(--pink);border-radius:999px}
+.hbullets li:nth-child(3):before{background:var(--yellow);border-radius:3px 3px 3px 12px}
+.hctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hnote{font-size:12.5px;color:var(--mut);margin-top:14px}
+.heroart{position:relative}
+.artcap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.artline{font-size:13.5px;font-weight:600;color:var(--ink);font-family:var(--disp)}
+.artcav{font-size:11.5px;color:var(--mut);font-family:var(--mono)}
+.slider{width:100%;margin:12px 0 0}
+input[type=range]{width:100%;accent-color:var(--purple);height:26px;cursor:pointer}
+.pct{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--purpled)}
+
+/* lane cards */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 0}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{position:relative;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:22px 20px 20px;cursor:pointer;transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;overflow:hidden}
+.lane:hover,.lane:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line2);outline:none}
+.lane .tag{position:absolute;top:0;left:0;right:0;height:6px}
+.lane.l1 .tag{background:var(--sky)} .lane.l2 .tag{background:var(--yellow)} .lane.l3 .tag{background:var(--pink)}
+.lane h3{margin-top:6px;font-size:20px}
+.lane .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.lane p{font-size:14px;margin:8px 0 14px;color:var(--ink2)}
+.lane .go{font-family:var(--disp);font-weight:700;font-size:14px;color:var(--purpled)}
+.lane .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px}
+.lane.l1 .ico{background:#E4F4FA} .lane.l2 .ico{background:#FBF3DF} .lane.l3 .ico{background:#FBEBF4}
+
+/* generic blocks */
+.box{background:var(--wash);border:1px solid var(--line);border-radius:var(--rad);padding:20px 22px}
+.box.plain{background:var(--paper)}
+.box.tint{background:#F3F1FB;border-color:#DDD8F4}
+.box.warn{background:#FDF3EA;border-color:#F2DAC2}
+.box.good{background:#EFF7EC;border-color:#D5E9CE}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.sec-head{margin:46px 0 6px}
+.rule{height:1px;background:var(--line);border:0;margin:34px 0}
+
+/* question flow */
+#quiz{display:none;padding:26px 0 60px}
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.bar{flex:1;min-width:160px;height:8px;border-radius:999px;background:var(--wash2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--purple);border-radius:999px;transition:width .3s ease}
+.qcount{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--mut);letter-spacing:.08em}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;box-shadow:var(--shadow)}
+@media(max-width:640px){.qcard{padding:22px 18px}}
+.qarea{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--purpled);font-weight:600;margin-bottom:8px}
+.qtitle{font-family:var(--disp);font-size:clamp(21px,3vw,29px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:8px}
+.qhelp{font-size:14.5px;color:var(--mut);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:15px 17px;font-size:15.5px;font-family:var(--body);color:var(--ink2);cursor:pointer;transition:all .12s ease;display:flex;gap:12px;align-items:flex-start}
+.opt:hover{border-color:var(--purple);background:#FAF9FE}
+.opt[aria-pressed="true"]{border-color:var(--purple);background:#F3F1FB;box-shadow:inset 0 0 0 1px var(--purple)}
+.opt .dot{width:19px;height:19px;border-radius:999px;border:2px solid var(--line2);flex:none;margin-top:2px}
+.opt[aria-pressed="true"] .dot{border-color:var(--purple);background:var(--purple);box-shadow:inset 0 0 0 3px #fff}
+.own{margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px}
+.own label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:7px}
+.own textarea{width:100%;min-height:62px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-family:var(--body);font-size:14.5px;resize:vertical;color:var(--ink2)}
+.own textarea:focus{outline:none;border-color:var(--purple)}
+.ownrow{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.mic{border:1px solid var(--line2);background:var(--wash);border-radius:999px;font-size:12.5px;padding:7px 14px;cursor:pointer;font-family:var(--body);color:var(--ink)}
+.mic[aria-pressed="true"]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.ownnote{font-size:12px;color:var(--mut)}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;align-items:center}
+.back{border:0;background:transparent;color:var(--mut);font-size:14px;cursor:pointer;font-family:var(--body);padding:8px 0}
+.back:hover{color:var(--ink)}
+
+/* gate */
+.gate{max-width:560px;margin:0 auto}
+.field{margin-bottom:13px}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:var(--body);font-size:15px;color:var(--ink2)}
+.field input:focus{outline:none;border-color:var(--purple)}
+.teaser{background:var(--ink);color:#fff;border-radius:var(--rad);padding:20px 22px;margin-bottom:20px}
+.teaser h3{color:#fff;margin-bottom:6px}
+.teaser .blur{filter:blur(5px);opacity:.65;user-select:none}
+.err{color:var(--oranged);font-size:13px;margin-top:8px}
+
+/* report */
+#report{display:none;padding:0 0 70px}
+.rhead{background:var(--ink);color:#fff;padding:34px 0 30px;margin-bottom:0}
+.rhead h1{color:#fff;font-size:clamp(27px,4.2vw,42px);margin-bottom:8px}
+.rhead .meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#BEBCD8}
+.verdictstrip{background:#1E1B3D;padding:26px 0 30px;color:#fff}
+.vbig{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+.vnum{font-family:var(--disp);font-size:64px;font-weight:800;line-height:.9;color:var(--sky)}
+.vlab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A9A7C8}
+.vword{font-family:var(--disp);font-size:clamp(24px,3.4vw,34px);font-weight:800;color:#fff}
+.vmean{color:#D6D5E6;font-size:15px;max-width:70ch}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+@media(max-width:820px){.ladder{grid-template-columns:1fr}}
+.rung{background:#282455;border:1px solid #3A3570;border-radius:13px;padding:13px 14px}
+.rung.here{background:var(--sky);border-color:var(--sky);color:#0F3746}
+.rung .r1{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#A9A7C8}
+.rung.here .r1{color:#0F3746;font-weight:700}
+.rung .r2{font-family:var(--disp);font-weight:700;font-size:15.5px;color:#fff;margin:3px 0 4px}
+.rung.here .r2{color:#0F3746}
+.rung .r3{font-size:12.5px;line-height:1.45;color:#C9C7DE}
+.rung.here .r3{color:#12414F}
+.stripnote{font-size:12.5px;color:#A9A7C8;margin-top:14px;max-width:88ch}
+
+.walk{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+@media(max-width:820px){.stops{grid-template-columns:1fr 1fr}}
+.stop{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:13px 14px;cursor:pointer;text-align:left;font-family:var(--body)}
+.stop:hover{border-color:var(--purple)}
+.stop .n{font-family:var(--mono);font-size:10px;color:var(--purpled);font-weight:600}
+.stop .t{font-family:var(--disp);font-weight:700;font-size:14.5px;color:var(--ink);margin:3px 0 2px}
+.stop .m{font-size:11.5px;color:var(--mut)}
+
+.part{padding:44px 0 6px;border-top:1px solid var(--line)}
+.part:first-of-type{border-top:0}
+.pnum{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--purpled);font-weight:600;margin-bottom:8px}
+.plede{font-size:15.5px;color:var(--mut);max-width:78ch;margin-bottom:22px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.tile .tl{font-family:var(--mono);font-size:9.8px;letter-spacing:.11em;text-transform:uppercase;color:var(--mut);font-weight:600;line-height:1.35}
+.tile .tv{font-family:var(--disp);font-size:26px;font-weight:800;color:var(--ink);margin:5px 0 3px;line-height:1}
+.tile .tn{font-size:12px;color:var(--mut);line-height:1.45}
+.fifteen{background:var(--wash);border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:14px;padding:18px 20px;margin:6px 0 4px}
+.fifteen ul{margin:10px 0 0;padding-left:20px}
+.fifteen li{margin-bottom:8px;font-size:15px}
+.fifteen li:last-child{margin-bottom:0}
+
+.areacard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.arow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.aname{font-family:var(--disp);font-weight:700;font-size:18px;color:var(--ink)}
+.aweak{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;background:var(--orange);color:#fff;padding:3px 8px;border-radius:999px;font-weight:600;margin-left:8px;vertical-align:middle}
+.ascore{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--ink)}
+.abar{position:relative;height:12px;border-radius:999px;background:var(--wash2);margin:11px 0 6px;overflow:hidden}
+.abar .band{position:absolute;left:40%;width:30%;top:0;bottom:0;background:#DFE1EE}
+.abar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--purple)}
+.abar i.low{background:var(--orange)} .abar i.hi{background:var(--green)}
+.anch{font-size:12.5px;color:var(--mut);margin:2px 0}
+.qrow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed var(--line);align-items:flex-start}
+.qrow .qq{font-size:14px;color:var(--ink2)}
+.qrow .qa{font-size:13px;color:var(--mut);margin-top:3px}
+.qrow .qs{font-family:var(--disp);font-weight:800;font-size:17px;color:var(--ink);flex:none}
+.qs.low{color:var(--oranged)} .qs.hi{color:var(--greend)}
+
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:820px){.journey{grid-template-columns:1fr 1fr}}
+.jst{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;font-family:var(--body)}
+.jst:hover{border-color:var(--purple)}
+.jst[aria-expanded="true"]{border-color:var(--purple);background:#FAF9FE}
+.jst .jn{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.jst .jt{font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink);margin:4px 0}
+.jst .jv{font-family:var(--disp);font-weight:800;font-size:19px}
+.jdet{font-size:12.5px;color:var(--mut);margin-top:8px;display:none}
+.jst[aria-expanded="true"] .jdet{display:block}
+
+.working{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.working ul{margin:0;padding-left:20px}
+.working li{margin-bottom:7px;font-size:14.5px}
+.bignum{font-family:var(--disp);font-size:clamp(40px,7vw,62px);font-weight:800;color:var(--ink);line-height:1;margin:14px 0 4px}
+.levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+.lev label{display:block;font-family:var(--disp);font-weight:700;font-size:14.5px;color:var(--ink)}
+.lev .lh{font-size:12px;color:var(--mut);margin-bottom:6px}
+.lev output{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--purpled)}
+
+.modlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.mod{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mod .mn{font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:3px}
+.mod .md{font-size:12.8px;color:var(--mut);line-height:1.5}
+
+.gap{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px;background:var(--paper)}
+.gaphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--wash);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gaphead .gl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.gaphead .ga{font-family:var(--disp);font-weight:700;font-size:16px;color:var(--ink)}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:4px 10px;border-radius:999px}
+.pill.high{background:var(--orange);color:#fff}
+.pill.med{background:var(--yellow);color:#4A3400}
+.pill.none{background:var(--wash2);color:var(--mut)}
+.gapbody{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:820px){.gapbody{grid-template-columns:1fr}}
+.gapcol{padding:16px 18px}
+.gapcol+.gapcol{border-left:1px solid var(--line)}
+@media(max-width:820px){.gapcol+.gapcol{border-left:0;border-top:1px solid var(--line)}}
+.gapcol h4{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--purpled);margin-bottom:10px}
+.gapcol .lb{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.gapcol .vv{font-size:14px;margin:1px 0 10px;color:var(--ink2)}
+.quote{font-family:var(--disp);font-size:16px;font-weight:600;color:var(--ink);border-left:3px solid var(--sky);padding-left:12px;margin:0 0 10px}
+
+.phase{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:13px;position:relative}
+.phase.later{border-style:dashed;background:var(--wash)}
+.phhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.phtag{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:var(--ink);padding:4px 10px;border-radius:999px;font-weight:600}
+.phase.later .phtag{background:var(--mut)}
+.phwk{font-family:var(--mono);font-size:11.5px;color:var(--mut)}
+.phown{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--purpled);font-weight:600;margin:6px 0 8px}
+.state{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.state ul{margin:8px 0 0;padding-left:19px}
+.state li{font-size:14px;margin-bottom:7px}
+.chartwrap{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.trace{border-top:1px solid var(--line);padding:12px 0}
+.trace .tq{font-size:12.5px;color:var(--mut)}
+.trace .ta{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--ink);margin:2px 0 4px}
+.trace .tr{font-size:13.5px;color:var(--ink2)}
+.tagtiny{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;background:var(--wash2);color:var(--mut);padding:3px 7px;border-radius:5px;font-weight:600}
+.gloss{border-top:1px solid var(--line);padding:13px 0}
+.gloss .gt{font-family:var(--disp);font-weight:700;font-size:15px;color:var(--ink)}
+.gloss .gd{font-size:13.8px;color:var(--ink2)}
+.closing{background:var(--ink);color:#fff;border-radius:22px;padding:32px 30px;margin-top:34px}
+.closing h2{color:#fff}
+.closing p{color:#D6D5E6}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ribbon{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--yellow);color:#4A3400;padding:5px 12px;border-radius:999px;font-weight:600}
+.foot{font-size:12.5px;color:var(--mut);margin-top:22px;line-height:1.65}
+@media print{.noprint{display:none !important}.top{position:static}}
+</style>
+</head>
+<body>
+<header class="top noprint">
+  <div class="topin">
+    <div class="logo" role="img" aria-label="Tepia" id="logo">Tepia</div>
+    <div class="topname">The Last 20% Check<span>A free check by Tepia</span></div>
+    <div class="topsp"></div>
+    <div class="cur" role="group" aria-label="Currency">
+      <button type="button" data-cur="USD" aria-pressed="true">USD</button>
+      <button type="button" data-cur="GBP" aria-pressed="false">GBP</button>
+      <button type="button" data-cur="EUR" aria-pressed="false">EUR</button>
+      <button type="button" data-cur="CAD" aria-pressed="false">CAD</button>
+    </div>
+    <button type="button" class="btn sm2" id="topstart">Start the check</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap herogrid">
+      <div>
+        <p class="kick">A free check by Tepia &middot; about four minutes</p>
+        <h1>Software is easy to get to eighty percent. The last twenty is where the cost lives.</h1>
+        <p class="hlead">The first eighty percent is the part that demos. The last twenty is scale, security, maintainability and support, and when it is missing your own people quietly absorb it, every week, without anyone counting.</p>
+        <ul class="hbullets">
+          <li>Answer fifteen tapped questions about how your software actually runs today.</li>
+          <li>Get a score out of ten on four areas, and one plain verdict set by your weakest.</li>
+          <li>Get what the gap is costing you, worked out only from figures you supply.</li>
+        </ul>
+        <div class="hctas">
+          <button type="button" class="btn" id="startbtn">Start the check</button>
+          <span class="pct" id="freehint">Free. No sales call attached to it.</span>
+        </div>
+        <p class="hnote">Built by Tepia, an Orange County software team, thirteen years in. It commits you to nothing and it is not a quote.</p>
+      </div>
+      <div class="heroart">
+        <div id="artholder"></div>
+        <input type="range" id="buildslider" class="slider" min="0" max="100" value="0" aria-label="How finished the software is">
+        <div class="artcap">
+          <div class="artline" id="artline">Watch it build.</div>
+          <div class="artcav">An illustration, not your numbers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:26px">
+    <p class="kick s">Pick the one that sounds most like you</p>
+    <h2>Three versions of the same problem</h2>
+    <p class="mut sm" style="max-width:72ch;margin-bottom:18px">Each one asks its own questions and produces its own report. If two of them sound like you, start with the one costing you the most this month.</p>
+    <div class="lanes" id="lanes"></div>
+  </section>
+
+  <section class="wrap" style="padding-top:44px">
+    <div class="grid2">
+      <div class="box">
+        <p class="kick g">What this is</p>
+        <h3>A four minute diagnosis, not a quote</h3>
+        <p class="sm">You tap through fifteen questions. It scores four areas of how your software runs, prices the gap using only figures you give it, names every gap in your own words, and maps each one to the part of Tepia that closes it. Then it lays out ninety days.</p>
+        <p class="sm" style="margin-bottom:0">Everything is explained where it appears. Every score states its scale. Every number shows its arithmetic. You can change any input and the whole report follows.</p>
+      </div>
+      <div class="box warn">
+        <p class="kick o">What this is not</p>
+        <p class="sm">It is not Tepia's Request For Quote form. That prices a build. This sits in front of it and tells you whether a build is even the right answer this year.</p>
+        <p class="sm">It carries no prices for Tepia anywhere. The only money in the report is money you put in yourself.</p>
+        <p class="sm" style="margin-bottom:0">It is directional. It prioritises a conversation. It does not replace an engineer spending a day inside your codebase.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:34px;padding-bottom:56px">
+    <p class="kick p">How it runs</p>
+    <h2>Four steps, about four minutes</h2>
+    <div class="grid4" style="margin-top:16px">
+      <div class="tile"><div class="tl">Step one</div><div class="tv" style="color:var(--skyd)">Pick</div><div class="tn">Choose the lane that sounds most like your situation.</div></div>
+      <div class="tile"><div class="tl">Step two</div><div class="tv" style="color:var(--pinkd)">Tap</div><div class="tn">Fifteen questions. Every one has options. Every one takes a typed answer instead if you prefer.</div></div>
+      <div class="tile"><div class="tl">Step three</div><div class="tv" style="color:var(--yellowd)">Read</div><div class="tn">Five parts. Verdict, cost, every gap and its fix, ninety days, then the working.</div></div>
+      <div class="tile"><div class="tl">Step four</div><div class="tv" style="color:var(--greend)">Keep</div><div class="tn">Download it, email it to yourself, or bring it to a working session.</div></div>
+    </div>
+    <p class="xs mut" style="margin-top:16px">One thing worth saying before you start: your scores come only from the options you tap. A typed answer is quoted word for word in the report and shapes what it says, and it never moves a score, because a sentence is not a measurement.</p>
+  </section>
+</main>
+
+<section id="quiz" class="noprint">
+  <div class="narrow">
+    <div class="qtop">
+      <button type="button" class="back" id="backbtn">Back</button>
+      <div class="bar"><i id="progress" style="width:0%"></i></div>
+      <div class="qcount" id="qcount">1 of 16</div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+  </div>
+</section>
+
+<section id="report"></section>
+<script>
+var LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOwAAABiCAYAAABTaT+8AAAN6ElEQVR42u2deXBV1R3HPy8vEcISQA2bRhQEh7K4oNEWraAo1AVHqm2tW50K2nFwwWqrlU5raxGnWq0d21FR2+q0WnVcikVbF0CLKxVUcKlWVESJAqKQBEnSP34nmgkk75x7z725753fZ+ZNBnJzl/PO957lt+XILhVANdC/zacaGNDu/3ujhMQmYG0nnzrzc0spPnwuY/dTDRwGHA4caESrKK5sBZ4HHgUeA9aoYP2xGzDJiHRvoEz7m+KRFuBlI95/AW+pYN0ZDkw2Qh2hfUpJkbeMcB8BVqhgO6cGOB+YksHpuBIejwNXF9Oom5Zo+gBnAd8FdtB+omRsvfs34Abg49AFW2FEehbQV/uGkmE+A24G/gQ0hCbYnFmjno9sKilKsbAG+C3wINAcgmAHAr8G9tPvXiliVgAXAquydFN5z+cbA9wC7Knft1LkVANHAy8B75eiYKcAv0M2mBSlFKgEjgE+BF4tJcGeDcxGPZOU0iOPOPV0B55BHDGKVrA7AL8CTkPtqkppsx+wF7AQ+LyrbiKOyHZCdtP21e9SCYiVwDnAB8Uk2J2BOxDPJUUJjbXAycDqtC8cxdG+ArhWxRo0mwJ//v7A9cimVOZH2J8B39I+GxzzgfuA15GY0z5I4MYkxJstH2Cb/AP4ISluRLk28rfN/F0Jh3XAucA84F1gs/n/RsQ++SSwCDiI8Ex6w5FA+aVZFOw4xIMpr304KC5GdkY7ow5YBkwjvHjmA5F421VZEuwgxDFa07GExcPA7y2PXWtG2L0Da6Mc8HUkxnZD0hezeRt2R8w3O2v/DY4nHY9fEmg7VSGbUL2yINjLgFHad4NkZcLHlxLDgCuSvkh5gd+PAo5P4LrLkbjDrV3YwOXAqQFO4VzYIeHjS40jzJr2ma4S7Pkk43J4I5LNrqtpQAIWlO0zGnjR4fivaJNxAXASCZl6OpsSHwSMT+ihspIztlH7V6dMxm3X9whtMsYitulU17A5M7oqYTMO+J6DWI/WJgPEbp1PU7CTzJtCUc5DwicrOnm5TwN+oU31BcOA49Jaw+bNG0JRMEI914yef0dcE99GbPPDzct9nDbTNpyDuHM2Ji3Y48wbQlHajxrnaTNYMwjZfLotySlxN9RXWFF8MR3PzhTtBXuweTOk8bbOAposTkmSfnjeMW4/JZ6Y0oNcjGxU2KTaeA6Y63juWsu1WWeCbQTeQSJSNgL1pr0qkXjIGvMzDk2IY319geMqgUPZ/s7jesSFcClScmKDOW+1+dQAExCbahSb+kfAsxS2K+4LDI5w/mbE1vs08IZp703mWfsAQxDnlkOQUqMd9ZG1Ba7TCzFTlqcs2olIWKIXcu1G24VI6pescZARTSF6E8/LZAXwT+Ap4DWLF0p/JNfPYeaL6el4vQeBH1keOxc4ts2/30bKSzyCnV17MDAV+L7jfZ4M/MfiuF3NvdiyCbgduAu7cpBliJP9rHYv2qXAKZbX/CnwnZT77ibzovDie9D2bTM2o2IFe5tWFNtXi+lo85AwKRfWAgvMp5eZNUx3aMeNDtfa2GZEusmI1SUZ2PvAH4B7Tac/1nLErXNoC1sWIH63LrVsmoEnzGzidGAm4gpZ5/h9pU1PM+As8r2GnUh4vGlGkAsiiLU9nyH+0VPMzyRc0z5HstFfR/TMfWuBHwOXkL4v91bgcvPC+DjGOeYZwRaLp9oEXycKWbD3ASfi5itrOwW6EpjhOIIW4mUjtIc9ne8BxEzTkKJYLwT+6ul8i4Ef4B4C2FWCzfkU7G6EtWN6I3Bpwp31KSQaaJ2n892P5BDyyeNmpE2DX5j9AZ88DdxTBP1tIJ4CI8p8D9lFwF+QrI9p8IYZaesz3B4Pp9DpH0BqsIbMRJ+CDWU6/CIwJ+VrrjDrtiwzBzFhJcHHZokQOhN8CjaEIO4tZhrcFUHz91M4kVlXshn73E1Rlh8bVK+MxEOAfzmSj6Z7AA12B2K7dGFHpHrZHogH2DozEi0yI6cLcxHjv++sgpVmjZRHqqx9GvE8DyG75f093ts6xM4alSrEWaIFsdUWcwLzHOLIsjquYKsDGV1vc5x5nIsY5Hts5/czjWivAN6zPOfbyKbLZE/PVAuciaQkaQ19azEvkrsQe2uTw/k+RxwZZnmeWbiaXsqQyKCTkXrDrburTcALwK0Zn610RmzBlgUi2EexN7DnzJpzRgdibT3mUMQe6NJ+PjZ38khivNsQ3++Kdvc1Cvi5mVG4frcLPLe76652FeIUMhdx5Mm1e+5aM3W/kuLMHxVba2WEkb7UpSOeiHgs2VCDW+D2Eg/rucuQ0hiFGGtGIxc3xPfwV228DnjF4fgKxBPrqxbHTkXKnAYp2P4lLtZmxF5n2x5nOJ5/vMNLrwk7v9yOmIiUS7FlKHCR4zWe89Tuy3Dz9job2Mfh+KPM/kJwgi31KfF/HTZihiHRIa5TVJeOtjzGs0SJVZ6GWxSNrzoxLptyVYiTiStnU1yFxGNrLYRNp7ccxX0abkWdGh1GcIhu7xxKNG+ZcuBI7DfdPvTU7u86HHsI0QK9hyLmkhUq2NLBZVeuBXg+4fuJKojaGNesdRDsek/P+UGKz1Ysgo29/AxhSrwxY/cT1U1xlxjXdMkissHTc7rYTAfGuM7gIuqLO/sQbHOJC7YhY/cTNSyub4xrukzxP/H0nI0pPVvfIuqLPXwItq7EBVuesfuJ6lUWJ4Bgc5qdylCR0P35bJeiIwTB9sjY/UQNtIgTpucSLO5rxOqe0P35/NuiHH1KXbADHI7dB0nxkhTVSDK0KLwU47rLHI7t5/FZbVmO2FWj8LIKtrSocVzrZTXUcCmykdMzwt8u7ALBumx0LUaS0bnaVBuQjI46JS4hRmEfIbOE7EaE1AN3RhxdX3BsLx/s5XDs/5AEa67cjeTS0hG2hOiFGNdt/Fq3IGlTXFzeXsXOOWN/4tvhbkKifWxNPI3ALx2vcYCndh/jePxV5tq2DhQfIL7HqGBLjyOwd0SfgyTFthHFfDOVszGNdUfC3uLkzvoECfu7kcKpVFsD9l0c8Ftfbj4Ybl5QtqlFVyFJ2q5FYnw7Y71ph3WhCbYsEMEeg33O4tbOUMhDahEwG3s7dgN2CbMLsRIpsrSwwDFn4B7eNh5/dU1zSIJ1FxYjMcjLChxzEoFtNrUdYT+LsZlRLAxG8gXPdxBFaxD1ZGB3xEH9U/O7e5DSiy7RKIOQYHMfvIek+ByB5AqqMd/lGuDfyAZVFIeYUzy3+zTc05quRMIHx/Jlracm88yLkIoMwdLqVLAUccAuZWYiGR9sSyZsQeJJb20zpY3jNTUD/0HXr5uPrzWn7zqvo83a3dU/u8WMsstQtpkSQ7QdumJjNyQcKypxxFqLBMZnmaTszzNVZskItiWA550BfC3la/ZDUpqUZbhdjsJzWcQ2HIAUCVc8CnaNWTuE8LzX4ikLuwV9gJuJF42SNIOQqm5JcgnuiQGUTgQbyrQYxHRxC/FiMG0YgNhNR2a4LfqYF1hVwtepAq7HnxcVbfYVBoQq2McDeu7W7HzTE5qqjkd2kkd7POd0JBNib0/nqwb+iLuDQ1T2NLMNX/HXvcz5LgpVsCtwyxJQ7FQgibPvxJ+5ZQhwDeLYsKPn++2POHT8GTf/6O3Rep4RKbf5SMTMs5+Hl808c558qIJtyfC02PZLiRL7Ogox3dwJHI97eFk5EjBwDVJRfQrJJgYbgSQJPx3o5vi3OyHpQW9Hds19tr3tcYOQ+rmzI4y2eSRZ2/w2M4N8Av0os7Tv4E+Qfkl5G85CKqAVYmqMa4wxn62IF80ypODzaiTNTAPiMldlRL2nmfKOwS2jgw96Ii6RZyB1bh9FXBCbOzh2AuIAcjDuAfRnIpXnClkRjnQcKE5CHCseQTyynqXjQPbh5hm+uZ0XzYHIDnehXFm9gG90cT/O+T5BuRHG7ihpcAdS7sOGnyCeVx1Rj5QDWW9eOtVmGr0jxZEKtNWbaY15lnJkk2qIx3V7FqglRoRR+xF2K7Kbd7VqqeioJNs70jbT1SGUvvlnF2K4V25vh3QBxZM2UlGKUbD4FGwL6VUoV5TQqPEtWIAngWe0bRXFO4cnIViA3xCGf7GipMm4OOv0zgS7HDEXKIrijxwxgiEKueVdh1sVb0VRCnMiEW33hQT7JuIVoyiKP3YCZiUhWBCbrG5AKYpfTiBChg8bwW5Fstmt1jZWFK9r2Tk4VrSzDS1bh2QSrNd2VhRv7ArcQOG0rs6CBclIMRs19SiKT0YjkV7dfAsW4CEkDlFRFH8cigTj9/EtWBC3xUXaxorilXGIRWaYb8E2AxcTeEJnRUmAYUg5lxN8ChYkoPtU3MoYKtsy0nLt0o3iDp1T7KkELkcSBQ5t/8u4gc15JAnWadrOkWmisDdZnsByFymAZOC4FMnK8UVHiEMLEtlTh6QfKdM2dqasjSA7+mi7hkkFktqnCVPj19db+xXgRSQZWTdtZ0XxRg7JW/UKsMp3rp89EEOwZnlXFL98BEz1vS7agKSg3MN8FEXxQw/gnSQ2MhoQB4vn+bIKt6Io8cknufO4GrgbeAdJ1t1b21tRYrE5DVPB60hW/XrEb1I3pRQlGu+mZdtrQqq834tknh+JmioUxZUHuioj/EAke9zhwP5Eq4mjKCGxBTgyCyUc+iJ1UyYh1dG763ejKNuIdRbwWNZqrvRAPKYmITVW++l3pQTOa8BVwBLIfpGkSsQs1NGnGt19VkqLjYhlZRWwGHH9/SJpxP8BRkmAlf0IBQcAAAAASUVORK5CYII=";
+
+/* ---------- currency ---------- */
+var CURS={
+  USD:{sym:"$",code:"USD",rates:[65,95,135,185],vals:[5,25,75]},
+  GBP:{sym:"\u00A3",code:"GBP",rates:[50,75,105,145],vals:[4,20,60]},
+  EUR:{sym:"\u20AC",code:"EUR",rates:[55,85,120,165],vals:[5,22,65]},
+  CAD:{sym:"CA$",code:"CAD",rates:[85,125,175,240],vals:[7,33,100]}
+};
+var CUR={sym:CURS.USD.sym,code:"USD",rates:CURS.USD.rates.slice(),vals:CURS.USD.vals.slice()};
+function setCur(code){var c=CURS[code]||CURS.USD;CUR.sym=c.sym;CUR.code=c.code;CUR.rates=c.rates.slice();CUR.vals=c.vals.slice();}
+function money(n){var v=Math.round(Number(n)||0);return CUR.sym+v.toLocaleString("en-US");}
+function num(n){return Math.round(Number(n)||0).toLocaleString("en-US");}
+function plural(n,one,many){return n===1?one:many;}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+/* ---------- verdict bands ---------- */
+var BANDS=[
+ {min:8,range:"8 or above",name:"Finished properly",
+  mean:"The software carries the work, and your people spend their time on what is next rather than on what already shipped.",
+  who:"Teams who made one person accountable for the unglamorous parts and then actually resourced it."},
+ {min:6,range:"6 to 8",name:"Nearly finished",
+  mean:"Broadly sound, with a small number of gaps still being covered by hand rather than by the software.",
+  who:"Teams who did the hard parts and left one or two loose ends nobody has got back to."},
+ {min:4,range:"4 to 6",name:"Eighty percent there",
+  mean:"It works, and the unfinished part is being absorbed by your team and felt by your customers, without anyone measuring what that costs.",
+  who:"Most teams who shipped quickly and have not been back through it since."},
+ {min:0,range:"under 4",name:"Held together by people",
+  mean:"The software runs because specific people keep making it run, and it stops when they do.",
+  who:"Teams where one person is the documentation, the test suite and the person who gets the call at night."}
+];
+function bandFor(s){for(var i=0;i<BANDS.length;i++){if(s>=BANDS[i].min)return BANDS[i];}return BANDS[3];}
+
+/* ---------- Tepia service modules (from tepia.co and Tepia's own announcements) ---------- */
+var MODULES={
+ discovery:{n:"Discovery and Product Strategy",d:"Working out what should be built, and what should not, before anybody writes more code."},
+ audit:{n:"Code Audit and Documentation Handover",d:"An outside read of what already exists, written up so somebody other than the original builder can run it."},
+ design:{n:"UI and UX Design",d:"The screens and the flow, designed around what your customer is actually trying to get done."},
+ build:{n:"End to End Development",d:"Native and hybrid builds in React Native, Swift and Kotlin, from strategy through launch."},
+ integrate:{n:"Systems Integration",d:"Connecting the tools you already run so information moves without a person carrying it."},
+ evolve:{n:"App Evolution",d:"Taking a product that is live, or nearly live, and getting it to wherever it needs to be next."},
+ testing:{n:"Automated Testing and CI",d:"Tests that run on every change, so a release stops being an event people brace for."},
+ cloud:{n:"Cloud and DevOps",d:"AWS and Firebase infrastructure, deployments, monitoring and the alerts that reach you first."},
+ aiint:{n:"AI Integration",d:"Connecting AI to the systems you already run, with the data path decided deliberately rather than by default."},
+ support:{n:"Service and Support",d:"A flexible retainer covering your existing apps, web services and websites."}
+};
+function modNames(keys){return keys.map(function(k){return MODULES[k].n;}).join(" and ");}
+
+/* ---------- lane data ---------- */
+var LANES={};
+
+LANES.ai={
+ id:"ai", n:"The AI Build Check", short:"We built it fast with AI",
+ who:"Founders and teams who shipped with an AI coding tool",
+ blurb:"You got to something working faster than anyone expected. Now nobody is sure what is underneath it, who could change it, or what happens when real numbers arrive.",
+ title:"WHAT THE UNFINISHED TWENTY PERCENT IS COSTING YOU",
+ what:"This check scores how much of your product is finished engineering and how much is still being held up by people, prices that gap using only the figures you give it, and names the part of Tepia accountable for closing each one.",
+ unit:"money",
+ costTitle:"WHAT THE REWORK COSTS",
+ costLead:"This part works in money and hours, and only on the three figures you gave us.",
+ costName:"Rework and firefighting cost",
+ hoursName:"Rework hours a year",
+ notCounted:[
+  "The features that were not built because the team was busy fixing.",
+  "A customer lost after an outage, or one who never signed because of a security question you could not answer.",
+  "The rebuild you may end up paying for anyway if nobody can safely change what exists.",
+  "Founder and manager time spent worrying about it, which nobody logs anywhere.",
+  "The premium a buyer or an investor discounts for a codebase with no documentation and no tests."
+ ],
+ seat:{id:"seat",title:"Which seat are you in?",help:"It sets the language, not the scoring.",opts:["Founder or owner","CTO or engineering lead","Product or operations lead","The person who built it"],
+   route:"Set the lens this whole report is written for. It changes the questions and the language, not the scoring rules."},
+ route:[
+  {id:"built",title:"What was most of the current product built with?",help:"Whatever is actually running today, not what you plan next.",
+   opts:["An AI coding tool, by somebody who is not a developer","An AI coding tool, by a developer","A developer, with AI helping","An offshore or contract team"],
+   route:"Shapes the caveats at the top of Part 3. It changes the language, not the scores."},
+  {id:"live",title:"Is the product live with paying customers today?",help:"Live means somebody outside your team is using it.",
+   opts:["Not live yet","Live, but no paying customers yet","Live with paying customers"],
+   route:"Decides how Part 2 frames the cost and which caveat fires in Part 3. It changes the language, not the scores."}
+ ],
+ areas:[
+  {id:"review",name:"Review",def:"Whether anybody other than the machine has checked what shipped.",
+   a1:"nobody has read the code end to end, and only the person who prompted it could change it.",
+   a10:"every change is read by a second person, and the code explains itself to a stranger.",
+   stage:"Getting it built",
+   other:{label:"A new developer joining",lo:"Spends their first month working out what exists.",mid:"Productive once somebody explains the exceptions.",hi:"Useful in their first week."}},
+  {id:"safety",name:"Safety",def:"Where customer data goes, and who can reach the keys.",
+   a1:"nobody knows where customer data goes, and credentials sit in the code.",
+   a10:"the data path is written down per feature, and access is managed, rotated and logged.",
+   stage:"Keeping it safe",
+   other:{label:"A customer security questionnaire",lo:"Answered with a guess, or not answered at all.",mid:"Answerable, once somebody goes and checks.",hi:"Answered from a document you already have."}},
+  {id:"load",name:"Load",def:"Whether it holds when more people arrive than are there today.",
+   a1:"it has never been pushed beyond today, and customers are the monitoring.",
+   a10:"load tested to a stated target, with alerts that reach you before customers do.",
+   stage:"Running it",
+   other:{label:"A very good week for sales",lo:"Is also the week the product is most likely to fall over.",mid:"Holds, probably, while somebody watches it.",hi:"Is just a good week."}},
+  {id:"change",name:"Change",def:"Whether you can change it without holding your breath.",
+   a1:"changes get avoided because of what the last one cost.",
+   a10:"automated tests run on every change and it goes live the same day.",
+   stage:"Changing it",
+   other:{label:"A small change a customer asks for",lo:"Gets declined, or quietly forgotten.",mid:"Happens, once somebody finds a clear run at it.",hi:"Ships this week."}}
+ ],
+ qs:[
+  {id:"a1",area:"review",title:"Who has read the code that is running in production today?",help:"Read, not written. A person going through it, rather than accepting it.",
+   opts:[{t:"Nobody has read it end to end",v:2},{t:"The person who prompted it, as they went",v:4},{t:"Another developer looked over the important parts",v:6.5},{t:"Every change is read by a second person before it goes live",v:9}],
+   fix:{work:["audit","testing"],
+    hurts:"Code nobody has read is code nobody can vouch for. The first time it gets read properly is usually during an incident, which is the most expensive possible moment to be learning how it works.",
+    closes:"An outside read produces a written account of what exists and where the sharp edges are, so the next decision is made with the facts rather than around them.",
+    good:"Somebody who did not build it can open the project and describe what it does inside a day."}},
+  {id:"a2",area:"review",title:"If the person who built it stopped tomorrow, how long before somebody else could safely change it?",help:"Safely means changing one thing without breaking another.",
+   opts:[{t:"We honestly do not know",v:2},{t:"Months, and we would probably start again",v:3.5},{t:"Weeks, with a proper handover",v:6.5},{t:"Days, because the code and the notes explain themselves",v:9}],
+   fix:{work:["audit","discovery"],
+    hurts:"This is the number that decides whether you own a product or rent a person. It only ever gets tested at the worst possible moment, and by then the answer is already fixed.",
+    closes:"A documentation handover turns what one person knows into something the business holds, which is the whole difference between a product and a dependency.",
+    good:"A new developer is useful in their first week without booking time with whoever built it."}},
+  {id:"a3",area:"safety",title:"When an AI feature in your product touches customer data, do you know where that data goes?",help:"Which provider receives it, whether it is kept, and for how long.",
+   opts:[{t:"No, and nobody has checked",v:2},{t:"We assume it stays with the provider",v:3.5},{t:"We know for the main feature, not all of them",v:6},{t:"It is written down per feature, with retention agreed",v:9}],
+   fix:{work:["aiint","audit"],
+    hurts:"This question gets asked by a customer rather than by you, and it gets asked in writing during procurement. Not knowing is a far worse answer than a limitation you can explain.",
+    closes:"Deciding the data path deliberately, feature by feature, turns an unanswerable question into a paragraph you can send.",
+    good:"You can say where customer data goes in one email, without asking anybody to go and check."}},
+  {id:"a4",area:"safety",title:"How are keys, passwords and admin access handled?",help:"The credentials your product uses, rather than your team's own logins.",
+   opts:[{t:"In the code, or shared in a chat thread",v:2},{t:"In a file each developer keeps",v:3.5},{t:"In a password manager, most of the time",v:6.5},{t:"In a secrets manager, rotated, with access logged",v:9}],
+   fix:{work:["cloud","audit"],
+    hurts:"A key in a repository or a chat thread never gets unshared. It outlives the contractor, the laptop and the project, and you usually find out it mattered from somebody else.",
+    closes:"Moving credentials into managed storage with rotation makes somebody leaving a revocation rather than a hope.",
+    good:"Somebody leaving the team is a checklist, not a risk assessment."}},
+  {id:"a5",area:"load",title:"Has the product ever been tested with more users or more data than it has today?",help:"Deliberately pushed, rather than discovered.",
+   opts:[{t:"Never",v:2},{t:"We found the limits when it broke",v:3.5},{t:"Some rough testing before launch",v:6},{t:"Load tested against a stated target, repeatably",v:9}],
+   fix:{work:["cloud","testing"],
+    hurts:"Untested capacity is not capacity, it is optimism. It tends to get discovered on a day something is going well for you, which is the one day you cannot afford it.",
+    closes:"Testing to a stated target turns a growth risk into a known ceiling with a price on raising it.",
+    good:"You can say what it holds today and what it would take to hold ten times that."}},
+  {id:"a6",area:"load",title:"When something breaks in production, how do you usually find out?",help:"How the news actually reaches you, most of the time.",
+   opts:[{t:"A customer tells us",v:2},{t:"Somebody on the team happens to notice",v:4},{t:"We check the logs when we suspect something",v:6},{t:"Monitoring alerts us before customers notice",v:9}],
+   fix:{work:["cloud","support"],
+    hurts:"If your customers are the monitoring, every fault costs twice: once to fix, and once in the trust of the person who had to report it.",
+    closes:"Alerting means the clock starts when it breaks rather than when somebody finally complains.",
+    good:"You hear about a fault from a screen, not from a customer."}},
+  {id:"a7",area:"change",title:"What happens when somebody makes a change?",help:"The normal path, not the careful one you use occasionally.",
+   opts:[{t:"We change it and hope",v:2},{t:"One person clicks through the parts they remember",v:4},{t:"A manual checklist somebody works through",v:6},{t:"Automated tests run on every change",v:9}],
+   fix:{work:["testing","build"],
+    hurts:"Without tests, every change costs the change plus the fear. The fear is the expensive half, because it is what stops good ideas being tried at all.",
+    closes:"Tests running on every change make the cost of a change predictable, which is what lets a small team move fast without breaking things.",
+    good:"A change goes out and nobody watches the support inbox for the rest of the day."}},
+  {id:"a8",area:"change",title:"From deciding on a change to it being live, how long does it take?",help:"A typical small change, not an emergency fix.",
+   opts:[{t:"We avoid changes because of what the last one cost",v:2},{t:"Weeks, and it is stressful",v:4},{t:"Days, if the right person is free",v:6.5},{t:"The same day, routinely",v:9}],
+   fix:{work:["testing","cloud"],
+    hurts:"A slow release cycle does not only delay features. It quietly changes what gets proposed, because people stop suggesting things they know will take a month.",
+    closes:"A deployment pipeline makes releasing boring, and boring is precisely the point.",
+    good:"Shipping on a Thursday afternoon is not a discussion."}}
+ ],
+ goal:{title:"What is the one outcome you most want in the next twelve months?",help:"Every phase in the plan gets filtered through this.",
+  opts:[{t:"Ship changes without breaking things",p:"change"},{t:"Get it to a state somebody else could run",p:"review"},{t:"Take on bigger customers without worrying",p:"load"},{t:"Be able to answer a security question straight",p:"safety"}]}
+};
+
+LANES.ops={
+ id:"ops", n:"The Disconnected Systems Check", short:"Our systems do not talk to each other",
+ who:"Established businesses running on spreadsheets and tools that do not connect",
+ blurb:"The work gets done. It gets done because your people carry information between things that were never introduced to each other, and nobody has ever added that up.",
+ title:"WHAT WORKING AROUND YOUR SYSTEMS COSTS",
+ what:"This check scores how much of your admin the software is doing and how much your people are doing around it, prices that gap using only the figures you give it, and names the part of Tepia accountable for closing each one.",
+ unit:"money",
+ costTitle:"WHAT THE WORKAROUNDS COST",
+ costLead:"This part works in money and hours, and only on the three figures you gave us.",
+ costName:"Admin cost of standing still",
+ hoursName:"Admin hours a year",
+ notCounted:[
+  "An order or an enquiry that went cold while it sat in somebody's inbox.",
+  "A mistake caused by two systems disagreeing, and the apology that followed it.",
+  "A customer lost over how long an answer took rather than over the work itself.",
+  "Manager time spent chasing updates, which nobody logs anywhere.",
+  "The person you will hire to keep up with the admin instead of to grow the business."
+ ],
+ seat:{id:"seat",title:"Which seat are you in?",help:"It sets the language, not the scoring.",opts:["Owner or managing director","Operations lead","Finance or admin lead","The person doing most of it"],
+   route:"Set the lens this whole report is written for. It changes the questions and the language, not the scoring rules."},
+ route:[
+  {id:"stack",title:"What is your team mostly running on today?",help:"The honest version, not the diagram.",
+   opts:["Spreadsheets and email","A mix of tools that do not connect","One main system, with spreadsheets around it","A main system that covers most of it"],
+   route:"Shapes the caveats at the top of Part 3. It changes the language, not the scores."},
+  {id:"tried",title:"Has anyone tried to connect these systems before?",help:"Including an attempt that did not finish.",
+   opts:["Never","Somebody started and it stalled","Partly connected","Yes, and it works"],
+   route:"Decides which caveat fires in Part 3 and how Part 4 phases the work. It changes the language, not the scores."}
+ ],
+ areas:[
+  {id:"flow",name:"Flow",def:"Whether information moves by itself, or whether a person moves it.",
+   a1:"every piece of information is carried between systems by somebody retyping it.",
+   a10:"information arrives once, and everything else reads it from there.",
+   stage:"Getting it in",
+   other:{label:"Work arriving on a busy Monday",lo:"Queues behind whoever does the typing.",mid:"Gets in, later than it arrived.",hi:"Is already in the system."}},
+  {id:"truth",name:"One version",def:"Whether everybody is looking at the same numbers.",
+   a1:"the number people trust lives in one person's spreadsheet.",
+   a10:"there is one place the number comes from and nobody argues about it.",
+   stage:"Agreeing the number",
+   other:{label:"The monthly numbers",lo:"Assembled by one person, and taken on trust.",mid:"Correct, once somebody has reconciled them.",hi:"Come straight out of the system."}},
+  {id:"visible",name:"Visibility",def:"Whether people can see where something is without asking somebody.",
+   a1:"answering where a job has got to means phoning whoever has it.",
+   a10:"anybody who needs the status can see it themselves, including the customer.",
+   stage:"Answering the question",
+   other:{label:"A customer asking where their job is",lo:"Costs a phone call and an apology.",mid:"Costs a couple of minutes.",hi:"Never reaches you."}},
+  {id:"adapt",name:"Change",def:"Whether the way you work can change without a rebuild.",
+   a1:"changing a step means rebuilding a spreadsheet, so nothing changes.",
+   a10:"several people can change a step the same day without asking anybody.",
+   stage:"Changing how it works",
+   other:{label:"A change to how you work",lo:"Does not happen.",mid:"Happens, when the right person is free.",hi:"Happens the same day."}}
+ ],
+ qs:[
+  {id:"o1",area:"flow",title:"When work arrives, an order, an enquiry or a job, how does it get into your main system?",help:"The usual route, not the exception.",
+   opts:[{t:"Somebody retypes it from an email or a form",v:2},{t:"Copied and pasted between two screens",v:4},{t:"Imported in a batch, then checked",v:6},{t:"It arrives already in the system",v:9}],
+   fix:{work:["integrate","build"],
+    hurts:"The first place work lands is usually the only place it is complete. If a person has to read it and retype it, it starts late, starts thinner, and starts differently depending on who was in that morning.",
+    closes:"Connecting the source directly to the system removes the retyping step rather than making it faster.",
+    good:"Work arrives as a record, not as an email somebody has to process."}},
+  {id:"o2",area:"flow",title:"Across one job from start to finish, how many times does the same detail get entered again?",help:"Count spreadsheets and paper as places.",
+   opts:[{t:"Four times or more",v:2},{t:"Three times",v:3.5},{t:"Twice",v:5.5},{t:"Once, and everything reads from there",v:9}],
+   fix:{work:["integrate"],
+    hurts:"Entering it again creates a second version of the truth. When two versions disagree, somebody has to decide which is right, and that argument always arrives at the worst moment.",
+    closes:"One entry point feeding everything downstream removes the second version before it can be created.",
+    good:"A detail is captured once and every other screen reads it from there."}},
+  {id:"o3",area:"truth",title:"Where does the number your team actually trusts live?",help:"The one people check before they answer a customer.",
+   opts:[{t:"In a spreadsheet one person maintains",v:2},{t:"In several spreadsheets that get reconciled",v:3.5},{t:"In a system, with a spreadsheet on top of it",v:6},{t:"In one system everybody reads",v:9}],
+   fix:{work:["integrate","cloud"],
+    hurts:"A trusted spreadsheet is a single point of failure with a person attached. It is also invisible in every plan, because nobody counts it as a system.",
+    closes:"Moving the trusted number into something everybody reads removes both the reconciliation and the person it depends on.",
+    good:"Nobody has to ask which version of the file is the current one."}},
+  {id:"o4",area:"truth",title:"When two systems disagree, what happens?",help:"Two screens showing different figures for the same thing.",
+   opts:[{t:"Somebody works it out by hand each time",v:2.5},{t:"We trust whichever one is usually right",v:4},{t:"There is an agreed source and people follow it",v:6.5},{t:"They cannot disagree, one feeds the other",v:9}],
+   fix:{work:["integrate","discovery"],
+    hurts:"Reconciliation is work that produces nothing. It is also the work that expands quietly as you grow, because every new customer adds another row somebody has to check.",
+    closes:"Making one system the source and having the others read from it removes the disagreement rather than resolving it faster.",
+    good:"There is nothing to reconcile, because there is only one number."}},
+  {id:"o5",area:"visible",title:"If a customer asked right now where their job had got to, how would you answer?",help:"Right now, on a normal day.",
+   opts:[{t:"Phone whoever has it",v:2},{t:"Check two or three places and piece it together",v:4},{t:"Look it up in one place, mostly current",v:6.5},{t:"They can already see it themselves",v:9}],
+   fix:{work:["build","integrate"],
+    hurts:"A status chase is a cost with no record. Nobody logs the call, so nobody ever counts what answering it costs you, which is exactly why it never gets fixed.",
+    closes:"One current view, and eventually one the customer can open themselves, turns a phone call into a screen.",
+    good:"The question stops being asked, because the answer is already in front of them."}},
+  {id:"o6",area:"visible",title:"How does your regular reporting actually get produced?",help:"The report that goes out weekly or monthly.",
+   opts:[{t:"Rebuilt by hand every time",v:2},{t:"Exported, then reworked heavily",v:4},{t:"Exported with light tidying",v:6.5},{t:"It generates itself",v:9}],
+   fix:{work:["integrate","cloud"],
+    hurts:"Reporting by hand is the slowest thing you do and the easiest place to be wrong in front of somebody who matters. It also has to be built again from nothing every single period.",
+    closes:"A report generated in the format required removes both the hours and the chance of sending a version nobody had time to check.",
+    good:"The report goes out without anybody opening a spreadsheet."}},
+  {id:"o7",area:"adapt",title:"If a step in the process needs changing today, who changes it?",help:"A field, a form, a rule or a stage.",
+   opts:[{t:"Nobody, we work around it",v:2},{t:"Whoever built the spreadsheet, if they are free",v:4},{t:"One person here can",v:6.5},{t:"Several people can, the same day",v:9}],
+   fix:{work:["evolve","support"],
+    hurts:"If a small change takes weeks, the business stops adapting, and the workarounds become permanent because nobody has the appetite to remove them.",
+    closes:"Putting everyday changes in your own hands is what decides whether anything else you fix actually sticks.",
+    good:"A change to a step is a task, not a project."}},
+  {id:"o8",area:"adapt",title:"What happens when the person who owns the spreadsheet is away?",help:"A holiday, not a resignation.",
+   opts:[{t:"That part of the business waits",v:2},{t:"Somebody guesses at it",v:3.5},{t:"A colleague can cover most of it",v:6.5},{t:"Nothing, it does not depend on a person",v:9}],
+   fix:{work:["audit","integrate"],
+    hurts:"A process that pauses when one person takes a holiday is not a process. It is that person, described generously.",
+    closes:"Getting the logic out of a personal file and into something shared makes an absence uneventful.",
+    good:"Somebody can take two weeks off and nothing queues up behind them."}}
+ ],
+ goal:{title:"What is the one outcome you most want in the next twelve months?",help:"Every phase in the plan gets filtered through this.",
+  opts:[{t:"Stop rekeying the same information",p:"flow"},{t:"Give customers a straight answer faster",p:"visible"},{t:"Get reporting out without rebuilding it",p:"truth"},{t:"Grow without adding admin people",p:"adapt"}]}
+};
+
+LANES.app={
+ id:"app", n:"The Retention Check", short:"We have an app that is not holding people",
+ who:"Teams with a live app where the installs arrive and the users do not stay",
+ blurb:"Getting somebody to install it is the expensive part, and you are paying for it twice. This one looks at the product reasons people leave, not the marketing ones.",
+ title:"WHAT THE APP IS LOSING BEFORE ANYBODY NOTICES",
+ what:"This check scores how much of your retention the product itself is earning and how much is being left on the table, counts the people you are losing a year, and names the part of Tepia accountable for closing each gap.",
+ unit:"users",
+ costTitle:"WHAT IT IS COSTING YOU IN PEOPLE",
+ costLead:"This part works in people, not money, and only on the two figures you gave us.",
+ costName:"People lost a year",
+ hoursName:"People lost a year",
+ notCounted:[
+  "What one retained user is actually worth to you over their life.",
+  "How much of the leaving is caused by the product rather than by the market or the price.",
+  "The people who never installed it because of what the reviews say.",
+  "The cost of acquiring each of those installs in the first place.",
+  "The features not built while somebody was chasing the last crash."
+ ],
+ seat:{id:"seat",title:"Which seat are you in?",help:"It sets the language, not the scoring.",opts:["Founder or owner","Head of product","Marketing or growth lead","Operations lead"],
+   route:"Set the lens this whole report is written for. It changes the questions and the language, not the scoring rules."},
+ route:[
+  {id:"plat",title:"Which platforms is it on?",help:"Whatever is live today.",
+   opts:["iOS only","Android only","Both","Both, plus a web app"],
+   route:"Shapes the caveats at the top of Part 3. It changes the language, not the scores."},
+  {id:"owner",title:"Who maintains the app now?",help:"Whoever would fix it if it broke this afternoon.",
+   opts:["An agency we no longer work with","An in house developer or two","A freelancer","An agency we still work with"],
+   route:"Decides which caveat fires in Part 3 and how Part 4 phases the work. It changes the language, not the scores."}
+ ],
+ areas:[
+  {id:"first",name:"First run",def:"Whether a new person reaches the point of the app, or gets lost before it.",
+   a1:"a new user is asked to sign up before they have seen anything worth signing up for.",
+   a10:"a new user reaches the thing they came for inside the first two minutes.",
+   stage:"The first two minutes",
+   other:{label:"Somebody who just installed it",lo:"Leaves before they see the point.",mid:"Gets there, if they are patient.",hi:"Reaches the point in two minutes."}},
+  {id:"back",name:"Reasons to return",def:"Whether anything in the product itself brings somebody back next week.",
+   a1:"nothing brings anyone back except remembering it exists.",
+   a10:"there is something in the product people return for, and you can name it.",
+   stage:"Week two",
+   other:{label:"A user in week two",lo:"Has no reason to open it.",mid:"Opens it if you remind them.",hi:"Opens it because of something in it."}},
+  {id:"reliable",name:"Reliability",def:"Whether it works, and whether you would know if it did not.",
+   a1:"you find out it is broken from a one star review.",
+   a10:"crash alerts reach you the same day and the app ships regularly.",
+   stage:"When it breaks",
+   other:{label:"A crash on a Friday night",lo:"Becomes a one star review before you know.",mid:"Gets noticed on Monday.",hi:"Alerts you the same evening."}},
+  {id:"evidence",name:"Evidence",def:"Whether you can see where people drop off, or whether you are guessing.",
+   a1:"nobody can say which screen loses the most people.",
+   a10:"you watch a funnel every week and decisions come out of it.",
+   stage:"Deciding what next",
+   other:{label:"The next thing you build",lo:"Is chosen by whoever pushed hardest.",mid:"Is chosen from customer conversations.",hi:"Is chosen from where people drop off."}}
+ ],
+ qs:[
+  {id:"p1",area:"first",title:"What happens in the first two minutes after somebody installs it?",help:"What a stranger actually meets, not what the designs intended.",
+   opts:[{t:"They are asked to create an account before they see anything",v:3},{t:"They land on a screen and work it out themselves",v:4.5},{t:"A short walkthrough, the same one for everybody",v:6.5},{t:"They reach the thing they came for, and set up afterwards",v:9}],
+   fix:{work:["design","evolve"],
+    hurts:"Most of the people you will ever lose, you lose here, before they have seen anything worth staying for. Every pound spent getting that person to install is spent again on the next one.",
+    closes:"Designing the first run around the thing they came for moves the sign up to after the value rather than in front of it.",
+    good:"Somebody can describe what the app does for them before they are asked for an email address."}},
+  {id:"p2",area:"first",title:"Do you know how many people who install it ever complete the main action?",help:"The main action is the thing the app is for.",
+   opts:[{t:"No",v:2},{t:"We could work it out if we had to",v:4},{t:"Roughly",v:6.5},{t:"Yes, and we watch it weekly",v:9}],
+   fix:{work:["evolve","cloud"],
+    hurts:"Without this number every conversation about the app is an opinion, and the loudest opinion wins. It is also the only number that tells you whether a redesign worked.",
+    closes:"Instrumenting the main action gives you one figure that says whether the first run is working and whether a change helped.",
+    good:"You can say what share of installs reach the point, and whether it moved last month."}},
+  {id:"p3",area:"back",title:"What brings somebody back to the app in week two?",help:"The reason they open it again without being chased.",
+   opts:[{t:"Nothing we control",v:2},{t:"The occasional marketing email",v:4},{t:"Notifications, sent the same way to everybody",v:6},{t:"Something in the product they come back for, and we can name it",v:9}],
+   fix:{work:["discovery","evolve"],
+    hurts:"Retention is not a campaign. If nothing in the product itself earns the second visit, every return has to be bought again, forever.",
+    closes:"Finding and building the reason to return moves retention from something you pay for into something the product does on its own.",
+    good:"You can name the feature people come back for, and the numbers agree with you."}},
+  {id:"p4",area:"back",title:"How much of what a user sees changes based on what they have already done?",help:"Beyond simply showing them their own data.",
+   opts:[{t:"Nothing, everybody sees the same app",v:3},{t:"Their own data, and nothing else",v:5},{t:"Some of it adapts",v:7},{t:"A week one user and a month six user see different apps",v:9}],
+   fix:{work:["design","build"],
+    hurts:"An app that treats a returning user like a stranger has to win that person over again every single time. That is the difference between a tool people keep and one they install twice and delete twice.",
+    closes:"Adapting the product to where somebody actually is in their journey is what makes month two feel different from day one.",
+    good:"The app clearly knows who it is talking to and what they have already done."}},
+  {id:"p5",area:"reliable",title:"How do you find out the app is broken for somebody?",help:"How the news usually reaches you.",
+   opts:[{t:"A review or a support email",v:2},{t:"Somebody on the team notices",v:4},{t:"We check crash reports now and then",v:6.5},{t:"Crash and error alerts reach us the same day",v:9}],
+   fix:{work:["cloud","support"],
+    hurts:"A crash you hear about from a review has already cost you the user and the rating, and both are much harder to win back than the bug was to fix.",
+    closes:"Crash reporting with alerts means you find out first, and the fix ships before the review does.",
+    good:"You know about a crash before the person it happened to has finished writing about it."}},
+  {id:"p6",area:"reliable",title:"How long since the app had a meaningful update?",help:"A release users would notice, not a version bump.",
+   opts:[{t:"Over a year",v:2},{t:"Six to twelve months",v:3.5},{t:"Every few months",v:6.5},{t:"Monthly or more often",v:9}],
+   fix:{work:["support","evolve"],
+    hurts:"An app that has not moved in a year tells the store, the reviewers and the customer the same thing, and all three draw the same conclusion about whether anyone is still there.",
+    closes:"A support retainer turns updates into a rhythm rather than a project somebody has to find funding for each time.",
+    good:"There is a release most months, even when nothing dramatic changed."}},
+  {id:"p7",area:"evidence",title:"If somebody asked which screen loses the most people, could you answer?",help:"Answer today, from something you already have.",
+   opts:[{t:"No",v:2},{t:"We would have to guess",v:3.5},{t:"We could work it out over a few days",v:6},{t:"Yes, from a funnel we already watch",v:9}],
+   fix:{work:["evolve","cloud"],
+    hurts:"Without this, improvement is decoration. Money goes into whichever screen somebody disliked most recently rather than the one actually losing people.",
+    closes:"A funnel across the main journey names the screen to fix, so effort lands where the loss is rather than where the opinion is.",
+    good:"The next thing you fix is chosen by the drop off, not by the meeting."}},
+  {id:"p8",area:"evidence",title:"How do product decisions actually get made?",help:"How the last three things on the roadmap got there.",
+   opts:[{t:"Whoever asks loudest",v:2.5},{t:"The founder decides",v:4},{t:"A roadmap built from customer conversations",v:6.5},{t:"Evidence from usage, then measured afterwards",v:9}],
+   fix:{work:["discovery","evolve"],
+    hurts:"With no way to settle a disagreement with evidence, the roadmap becomes a record of who was in the room, and nobody can tell afterwards which decisions actually worked.",
+    closes:"Deciding from usage and measuring afterwards makes the roadmap something you can be wrong about cheaply.",
+    good:"You can point at why the last three things were built, and whether they worked."}}
+ ],
+ goal:{title:"What is the one outcome you most want in the next twelve months?",help:"Every phase in the plan gets filtered through this.",
+  opts:[{t:"Keep more of the people who install it",p:"first"},{t:"Give people a reason to come back",p:"back"},{t:"Get the crashes and the rating under control",p:"reliable"},{t:"Know why people leave",p:"evidence"}]}
+};
+
+/* money and volume questions, generated per currency at render */
+function moneyQs(L){
+ if(L.unit==="users"){
+  return [
+   {id:"v1",kind:"vol",title:"Roughly how many people install or sign up in a typical month?",help:"A rough band is all this needs.",
+    opts:[{t:"Under 100",v:60},{t:"100 to 500",v:300},{t:"500 to 2,000",v:1200},{t:"More than 2,000",v:3500}],
+    reads:function(v){return num(v)+" new people a month";}},
+   {id:"v2",kind:"vol",title:"Of the people who arrived a month ago, roughly how many are still using it?",help:"Your best honest estimate.",
+    opts:[{t:"Fewer than one in ten",v:0.07},{t:"About one in five",v:0.20},{t:"About one in three",v:0.33},{t:"More than half",v:0.60}],
+    reads:function(v){return Math.round(v*100)+"% still there after a month";}},
+   {id:"v3",kind:"vol",title:"Do you know what one active user is worth to you a month?",help:"If you have never worked it out, say so. Nothing will be invented in its place.",
+    opts:[{t:"We have never worked that out",v:0},{t:"Around "+CUR.sym+CUR.vals[0]+" a month",v:CUR.vals[0]},{t:"Around "+CUR.sym+CUR.vals[1]+" a month",v:CUR.vals[1]},{t:"Around "+CUR.sym+CUR.vals[2]+" a month",v:CUR.vals[2]}],
+    reads:function(v){return v?money(v)+" per active user a month":"no value supplied, and none invented";}}
+  ];
+ }
+ var who=L.id==="ai"?"fixing or reworking things that already shipped":"carrying information between systems, rekeying or reconciling";
+ return [
+  {id:"m1",kind:"money",title:"How many people spend part of their week "+who+"?",help:"Count anybody who does it regularly, including you.",
+   opts:[{t:"One person",v:1},{t:"Two people",v:2},{t:"Three to five",v:4},{t:"More than five",v:8}],
+   reads:function(v){return v+" "+plural(v,"person","people");}},
+  {id:"m2",kind:"money",title:"In a typical week, how many hours does each of them spend on it?",help:"Each person, not the total.",
+   opts:[{t:"Under two hours",v:1.5},{t:"Two to five hours",v:3.5},{t:"Five to ten hours",v:7.5},{t:"More than ten hours",v:13}],
+   reads:function(v){return v+" hours each a week";}},
+  {id:"m3",kind:"money",title:"What does an hour of that time cost you, all in?",help:"Salary plus the costs on top of it.",
+   opts:CUR.rates.map(function(r){return {t:"Around "+CUR.sym+r+" an hour",v:r};}),
+   reads:function(v){return money(v)+" an hour";}}
+ ];
+}
+
+/* ---------- home page signature ---------- */
+var SLOTS=[
+ {id:"s1",x:196,y:68,w:138,h:26,r:8,c:"#7FCEE6",t:8},
+ {id:"s2",x:196,y:102,w:138,h:74,r:12,c:"#E389BD",t:18},
+ {id:"s3",x:196,y:184,w:64,h:54,r:10,c:"#E5C262",t:30},
+ {id:"s4",x:270,y:184,w:64,h:54,r:10,c:"#91C782",t:40},
+ {id:"s5",x:196,y:248,w:138,h:18,r:6,c:"#C9CBE0",t:50},
+ {id:"s6",x:196,y:272,w:138,h:18,r:6,c:"#C9CBE0",t:58},
+ {id:"s7",x:196,y:296,w:138,h:18,r:6,c:"#C9CBE0",t:66},
+ {id:"s8",x:196,y:330,w:138,h:34,r:17,c:"#8D86D8",t:74}
+];
+var BADGES=[
+ {id:"b1",y:112,t:84,label:"Read by a human"},
+ {id:"b2",y:164,t:89,label:"Data path known"},
+ {id:"b3",y:216,t:94,label:"Tested for load"},
+ {id:"b4",y:268,t:99,label:"Someone on support"}
+];
+var SHAPES=[
+ {d:'<rect x="16" y="52" width="92" height="92" rx="24" fill="#E389BD"/>',t:12},
+ {d:'<rect x="12" y="292" width="126" height="52" rx="16" fill="#7FCEE6"/>',t:26},
+ {d:'<path d="M112 424 L112 348 L36 424 Z" fill="#91C782"/>',t:44},
+ {d:'<circle cx="88" cy="234" r="31" fill="#27244E"/>',t:56},
+ {d:'<path d="M462 396 a44 44 0 0 1 -88 0 Z" fill="#DF8D5B"/>',t:68},
+ {d:'<rect x="20" y="166" width="52" height="44" rx="12" fill="#E5C262"/>',t:34}
+];
+function heroSVG(){
+ var s='<svg id="heroart" viewBox="0 0 540 460" width="100%" role="img" aria-label="An illustration of an app being built, with the last twenty percent marked" style="display:block;overflow:visible">';
+ SHAPES.forEach(function(sh,i){s+='<g id="sh'+i+'" opacity="0" style="transition:opacity .35s ease">'+sh.d+'</g>';});
+ s+='<g id="lastbox" opacity="0" style="transition:opacity .35s ease">';
+ s+='<rect x="354" y="92" width="176" height="238" rx="18" fill="none" stroke="#8D86D8" stroke-width="2" stroke-dasharray="7 6"/>';
+ s+='<rect x="377" y="80" width="130" height="24" rx="12" fill="#8D86D8"/>';
+ s+='<text x="442" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#ffffff">THE LAST 20%</text>';
+ s+='</g>';
+ s+='<rect x="172" y="26" width="186" height="398" rx="32" fill="#27244E"/>';
+ s+='<rect x="184" y="40" width="162" height="370" rx="24" fill="#FFFFFF"/>';
+ s+='<rect x="240" y="48" width="50" height="7" rx="3.5" fill="#27244E"/>';
+ SLOTS.forEach(function(sl){
+  s+='<rect id="'+sl.id+'" x="'+sl.x+'" y="'+sl.y+'" width="'+sl.w+'" height="'+sl.h+'" rx="'+sl.r+'" fill="#F2F3F9" stroke="#D8DAE8" stroke-width="1.5" stroke-dasharray="5 5" style="transition:fill .3s ease"/>';
+ });
+ BADGES.forEach(function(b){
+  s+='<g id="'+b.id+'" opacity="0" style="transition:opacity .3s ease">';
+  s+='<rect x="366" y="'+b.y+'" width="152" height="38" rx="12" fill="#FFFFFF" stroke="#8D86D8" stroke-width="1.5"/>';
+  s+='<circle cx="384" cy="'+(b.y+19)+'" r="6" fill="#91C782"/>';
+  s+='<text x="396" y="'+(b.y+23)+'" font-family="Inter, sans-serif" font-size="9.8" font-weight="600" fill="#27244E">'+b.label+'</text>';
+  s+='</g>';
+ });
+ s+='</svg>';
+ return s;
+}
+var buildPct=0, heroTaken=false;
+function setBuild(p){
+ p=Math.max(0,Math.min(100,Math.round(p)));
+ buildPct=p;
+ SHAPES.forEach(function(sh,i){var g=document.getElementById("sh"+i);if(g)g.setAttribute("opacity",p>=sh.t?"1":"0");});
+ SLOTS.forEach(function(sl){
+  var el=document.getElementById(sl.id);if(!el)return;
+  if(p>=sl.t){el.setAttribute("fill",sl.c);el.setAttribute("stroke","none");el.setAttribute("stroke-dasharray","");}
+  else{el.setAttribute("fill","#F2F3F9");el.setAttribute("stroke","#D8DAE8");el.setAttribute("stroke-dasharray","5 5");}
+ });
+ var lb=document.getElementById("lastbox");if(lb)lb.setAttribute("opacity",p>=78?"1":"0");
+ BADGES.forEach(function(b){var g=document.getElementById(b.id);if(g)g.setAttribute("opacity",p>=b.t?"1":"0");});
+ var sl2=document.getElementById("buildslider");if(sl2&&Number(sl2.value)!==p)sl2.value=p;
+ var line=document.getElementById("artline");
+ if(line){
+  var txt;
+  if(p<20)txt="Nothing yet. An idea and a deadline.";
+  else if(p<50)txt="This is the part that gets built fast.";
+  else if(p<78)txt="It works. It demos beautifully.";
+  else if(p<100)txt="And here is the twenty percent nobody budgets for.";
+  else txt="Now it survives a Monday morning.";
+  line.textContent=txt;
+ }
+}
+function initHero(){
+ var holder=document.getElementById("artholder");
+ if(!holder||holder.dataset.done)return;
+ holder.dataset.done="1";
+ holder.innerHTML=heroSVG();
+ var sl=document.getElementById("buildslider");
+ sl.addEventListener("input",function(){heroTaken=true;setBuild(Number(sl.value));});
+ holder.addEventListener("pointermove",function(e){
+  var r=holder.getBoundingClientRect();
+  heroTaken=true;
+  setBuild(((e.clientX-r.left)/r.width)*100);
+ });
+ setBuild(0);
+ var start=null;
+ function step(ts){
+  if(heroTaken)return;
+  if(start===null)start=ts;
+  var t=Math.min(1,(ts-start)/1700);
+  setBuild(t*80);
+  if(t<1)requestAnimationFrame(step);
+  else{var l=document.getElementById("artline");if(l)l.textContent="Drag the bar to finish the last twenty percent.";}
+ }
+ requestAnimationFrame(step);
+}
+
+/* ---------- state ---------- */
+var LIVE={on:false,email:false};
+var S={lane:null,seq:[],step:0,ans:{},typed:{},gate:null,lev:{}};
+var $=function(id){return document.getElementById(id);};
+function show(id){["home","quiz","report"].forEach(function(k){var e=$(k);if(e)e.style.display=(k===id?"block":"none");});}
+function goTop(){window.scrollTo({top:0,behavior:"auto"});}
+
+function laneCards(){
+ var icons={
+  ai:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B7391" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="19" cy="16" r="3"/></svg>',
+  ops:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#87610D" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/><path d="M10 7.5h4a2 2 0 0 1 2 2v3"/></svg>',
+  app:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A33874" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M11 18h2"/></svg>'
+ };
+ var h="";
+ ["ai","ops","app"].forEach(function(k,i){
+  var L=LANES[k];
+  h+='<button type="button" class="lane l'+(i+1)+'" data-lane="'+k+'"><span class="tag"></span>'+
+     '<span class="ico">'+icons[k]+'</span>'+
+     '<div class="who">'+esc(L.who)+'</div>'+
+     '<h3>'+esc(L.short)+'</h3>'+
+     '<p>'+esc(L.blurb)+'</p>'+
+     '<div class="go">Start this one &rarr;</div></button>';
+ });
+ $("lanes").innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll(".lane"),function(b){
+  b.addEventListener("click",function(){startLane(b.getAttribute("data-lane"));});
+ });
+}
+
+function buildSeq(L){
+ var seq=[];
+ seq.push({kind:"route",q:L.seat});
+ L.route.forEach(function(r){seq.push({kind:"route",q:r});});
+ L.qs.forEach(function(q){seq.push({kind:"scored",q:q});});
+ moneyQs(L).forEach(function(q){seq.push({kind:q.kind,q:q});});
+ seq.push({kind:"goal",q:{id:"goal",title:L.goal.title,help:L.goal.help,opts:L.goal.opts.map(function(o){return o.t;})}});
+ return seq;
+}
+function startLane(k){
+ S.lane=k;S.ans={};S.typed={};S.gate=null;S.step=0;
+ S.seq=buildSeq(LANES[k]);
+ show("quiz");renderStep();goTop();
+}
+function renderStep(){
+ var L=LANES[S.lane];
+ var total=S.seq.length+1;
+ if(S.step>=S.seq.length){renderGate();return;}
+ var it=S.seq[S.step],q=it.q;
+ $("progress").style.width=Math.round((S.step/total)*100)+"%";
+ $("qcount").textContent=(S.step+1)+" of "+total;
+ var areaName="";
+ if(it.kind==="scored"){var a=areaById(L,q.area);areaName=a?a.name:"";}
+ else if(it.kind==="money")areaName="The cost";
+ else if(it.kind==="vol")areaName="The numbers";
+ else if(it.kind==="goal")areaName="Your goal";
+ else areaName="About you";
+ var opts=q.opts.map(function(o){return typeof o==="string"?{t:o,v:null}:o;});
+ var cur=S.ans[q.id];
+ var h='<div class="qarea">'+esc(areaName)+'</div><div class="qtitle">'+esc(q.title)+'</div>';
+ if(q.help)h+='<div class="qhelp">'+esc(q.help)+'</div>';
+ h+='<div class="opts">';
+ opts.forEach(function(o,i){
+  var on=cur&&cur.t===o.t;
+  h+='<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+(on?"true":"false")+'"><span class="dot"></span><span>'+esc(o.t)+'</span></button>';
+ });
+ h+='</div>';
+ h+='<div class="own"><label for="own_'+q.id+'">Or answer in your own words</label>'+
+    '<textarea id="own_'+q.id+'" placeholder="Type it however you would say it out loud.">'+esc(S.typed[q.id]||"")+'</textarea>'+
+    '<div class="ownrow"><button type="button" class="mic" id="mic_'+q.id+'" aria-pressed="false">Speak your answer</button>'+
+    '<span class="ownnote">Typed answers are quoted word for word in the report and shape what it says. They never move a score, because a sentence is not a measurement.</span></div></div>';
+ h+='<div class="qnav"><button type="button" class="back" id="stepback">'+(S.step===0?"Back to the start":"Back")+'</button>'+
+    '<button type="button" class="btn" id="nextbtn">'+(S.step===S.seq.length-1?"See the teaser":"Next")+'</button></div>';
+ $("qcard").innerHTML=h;
+ Array.prototype.forEach.call($("qcard").querySelectorAll(".opt"),function(b){
+  b.addEventListener("click",function(){
+   var o=opts[Number(b.getAttribute("data-i"))];
+   S.ans[q.id]={t:o.t,v:o.v,qid:q.id};
+   Array.prototype.forEach.call($("qcard").querySelectorAll(".opt"),function(x){x.setAttribute("aria-pressed","false");});
+   b.setAttribute("aria-pressed","true");
+   setTimeout(next,170);
+  });
+ });
+ $("nextbtn").addEventListener("click",next);
+ $("stepback").addEventListener("click",prev);
+ $("backbtn").onclick=prev;
+ var ta=$("own_"+q.id);
+ ta.addEventListener("input",function(){S.typed[q.id]=ta.value.trim();});
+ setupMic("mic_"+q.id,ta,q.id);
+ function next(){S.typed[q.id]=ta.value.trim();S.step++;renderStep();goTop();}
+ function prev(){S.typed[q.id]=ta.value.trim();if(S.step===0){show("home");goTop();return;}S.step--;renderStep();goTop();}
+}
+function setupMic(id,ta,qid){
+ var btn=$(id);if(!btn)return;
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){btn.style.display="none";return;}
+ var rec=null,on=false;
+ btn.addEventListener("click",function(){
+  if(on&&rec){rec.stop();return;}
+  rec=new SR();rec.lang="en-US";rec.interimResults=false;
+  rec.onresult=function(e){var t=e.results[0][0].transcript;ta.value=(ta.value?ta.value+" ":"")+t;S.typed[qid]=ta.value.trim();};
+  rec.onend=function(){on=false;btn.setAttribute("aria-pressed","false");btn.textContent="Speak your answer";};
+  rec.start();on=true;btn.setAttribute("aria-pressed","true");btn.textContent="Listening, tap to stop";
+ });
+}
+function areaById(L,id){for(var i=0;i<L.areas.length;i++){if(L.areas[i].id===id)return L.areas[i];}return null;}
+
+/* ---------- scoring ---------- */
+function computeScores(){
+ var L=LANES[S.lane],out=[],all=[];
+ L.areas.forEach(function(a){
+  var rows=[];
+  L.qs.filter(function(q){return q.area===a.id;}).forEach(function(q){
+   var an=S.ans[q.id];
+   rows.push({q:q,ans:an,typed:S.typed[q.id]||"",score:an?an.v:null});
+  });
+  var got=rows.filter(function(r){return r.score!==null;});
+  var sc=got.length?got.reduce(function(s,r){return s+r.score;},0)/got.length:null;
+  out.push({area:a,rows:rows,score:sc,est:got.length===0});
+  if(sc!==null)all.push(sc);
+ });
+ var avg=all.length?all.reduce(function(s,v){return s+v;},0)/all.length:5;
+ out.forEach(function(o){if(o.score===null)o.score=avg;});
+ var weakest=out.slice().sort(function(a,b){return a.score-b.score;})[0];
+ return {areas:out,weakest:weakest,avg:out.reduce(function(s,o){return s+o.score;},0)/out.length};
+}
+function allTyped(){
+ var L=LANES[S.lane],n=0;
+ L.qs.forEach(function(q){if(S.ans[q.id])n++;});
+ return n===0;
+}
+
+/* ---------- gate ---------- */
+function renderGate(){
+ var L=LANES[S.lane],sc=computeScores(),b=bandFor(sc.weakest.score);
+ $("progress").style.width="100%";
+ $("qcount").textContent="Last step";
+ var blocked=allTyped();
+ var h='<div class="gate">';
+ h+='<div class="teaser"><div class="kick" style="color:#7FCEE6">Your result is ready</div>';
+ if(blocked){
+  h+='<h3>We cannot score this run</h3><p style="color:#D6D5E6;margin:0">You answered in your own words throughout, which we quote but never score. Scoring needs at least one tapped answer. Go back and tap an option on any question and the report will build.</p>';
+ }else{
+  h+='<h3>'+esc(b.name)+'</h3>';
+  h+='<p style="color:#D6D5E6;margin:0 0 10px">Your weakest of four areas is '+esc(sc.weakest.area.name)+' at '+sc.weakest.score.toFixed(1)+' of 10. '+esc(b.mean)+'</p>';
+  h+='<p class="blur" style="margin:0;color:#D6D5E6">The rest of the report names every gap in your own words, prices what it costs from your own figures, maps each gap to the part of Tepia that closes it and sets out the first ninety days.</p>';
+ }
+ h+='</div>';
+ if(!blocked){
+  h+='<h2 style="font-size:24px">Where should we send it?</h2>';
+  h+='<p class="sm mut">The report opens on the next screen either way. This puts your name on it and lets you email yourself a copy.</p>';
+  h+='<div class="grid2"><div class="field"><label for="g_first">First name</label><input id="g_first" autocomplete="given-name"></div>'+
+     '<div class="field"><label for="g_last">Surname</label><input id="g_last" autocomplete="family-name"></div></div>';
+  h+='<div class="field"><label for="g_co">Company</label><input id="g_co" autocomplete="organization"></div>';
+  h+='<div class="field"><label for="g_em">Work email</label><input id="g_em" type="email" autocomplete="email"></div>';
+  h+='<div id="gerr" class="err"></div>';
+  h+='<div class="qnav"><button type="button" class="back" id="gback">Back</button><button type="button" class="btn" id="ggo">Open my report</button></div>';
+ }else{
+  h+='<div class="qnav"><button type="button" class="back" id="gback">Back</button></div>';
+ }
+ h+='</div>';
+ $("qcard").innerHTML=h;
+ $("gback").addEventListener("click",function(){S.step--;renderStep();goTop();});
+ $("backbtn").onclick=function(){S.step--;renderStep();goTop();};
+ if(!blocked){
+  $("ggo").addEventListener("click",function(){
+   var f=$("g_first").value.trim(),l=$("g_last").value.trim(),c=$("g_co").value.trim(),e=$("g_em").value.trim();
+   if(!f||!l||!c||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$("gerr").textContent="We need a first name, a surname, a company and a working email address.";return;}
+   S.gate={first:f,last:l,co:c,email:e};
+   sendLead();renderReport();
+  });
+ }
+}
+
+/* ---------- fit read for Tepia's team ---------- */
+function fitRead(){
+ var L=LANES[S.lane],sc=computeScores(),c=cost(),pts=0,why=[];
+ var w=sc.weakest.score;
+ if(w<4){pts+=3;why.push("weakest area under 4");}
+ else if(w<6){pts+=2;why.push("weakest area between 4 and 6");}
+ else why.push("weakest area at or above 6");
+ if(L.unit==="money"){
+  if(c.annual>=60000){pts+=3;why.push("priced their own cost above "+money(60000));}
+  else if(c.annual>=20000){pts+=2;why.push("priced their own cost above "+money(20000));}
+  else why.push("priced their own cost below "+money(20000));
+ }else{
+  if(c.lost>=6000){pts+=3;why.push("losing more than 6,000 people a year");}
+  else if(c.lost>=1500){pts+=2;why.push("losing more than 1,500 people a year");}
+  else why.push("losing under 1,500 people a year");
+ }
+ var live=S.ans.live?S.ans.live.t:"";
+ if(live.indexOf("paying")===0||live.indexOf("Live with paying")===0){pts+=1;why.push("live with paying customers");}
+ var seat=S.ans.seat?S.ans.seat.t:"";
+ if(/Founder|owner|CTO|managing/i.test(seat)){pts+=1;why.push("decision maker in the seat");}
+ var tier=pts>=7?"PRIORITY":pts>=5?"CORE":pts>=3?"POSSIBLE":"TOO EARLY";
+ var motion=w<4?"stabilise first, then talk about building anything new":
+   (sc.weakest.area.id==="review"||sc.weakest.area.id==="truth")?"lead with the code audit and documentation handover":
+   "lead with the area named as phase one";
+ return {tier:tier,points:pts,why:why,motion:motion,lane:L.n,weakest:sc.weakest.area.name,weakestScore:Number(sc.weakest.score.toFixed(1))};
+}
+function sendLead(){
+ var sc=computeScores(),c=cost();
+ var payload={lane:S.lane,laneName:LANES[S.lane].n,gate:S.gate,answers:S.ans,typed:S.typed,fit:fitRead(),
+  verdict:bandFor(sc.weakest.score).name,weakest:sc.weakest.area.name,weakestScore:Number(sc.weakest.score.toFixed(1)),
+  gaps:gapList().length,figure:(LANES[S.lane].unit==="users"?c.lost:c.annual),unit:LANES[S.lane].unit,
+  currency:CUR.code,at:new Date().toISOString()};
+ try{if(window.console&&console.log)console.log("LEAD",JSON.stringify(payload));}catch(e){}
+ if(LIVE.on&&typeof fetch==="function"){
+  try{fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});}catch(e){}
+ }
+ return payload;
+}
+
+/* ---------- cost ---------- */
+function lev(k,d){return (S.lev[k]===undefined||S.lev[k]===null)?d:S.lev[k];}
+function cost(){
+ var L=LANES[S.lane];
+ if(L.unit==="users"){
+  var inst=lev("inst",S.ans.v1?S.ans.v1.v:300);
+  var ret=lev("ret",S.ans.v2?S.ans.v2.v:0.2);
+  var val=S.ans.v3?S.ans.v3.v:0;
+  var lost=Math.round(inst*12*(1-ret));
+  var kept=Math.round(inst*12*ret);
+  return {unit:"users",inst:inst,ret:ret,val:val,lost:lost,kept:kept,perMonth:Math.round(lost/12),
+          annual:val?Math.round(lost*val*12):0,recov:lev("rec",30)};
+ }
+ var ppl=lev("ppl",S.ans.m1?S.ans.m1.v:2);
+ var hrs=lev("hrs",S.ans.m2?S.ans.m2.v:3.5);
+ var rate=lev("rate",S.ans.m3?S.ans.m3.v:CUR.rates[1]);
+ var hours=Math.round(ppl*hrs*46);
+ return {unit:"money",ppl:ppl,hrs:hrs,rate:rate,hours:hours,annual:Math.round(hours*rate),
+         monthly:Math.round(hours*rate/12),recov:lev("rec",30)};
+}
+
+/* ---------- gaps and order ---------- */
+function gapList(){
+ var L=LANES[S.lane],out=[];
+ L.qs.forEach(function(q){
+  var an=S.ans[q.id];if(!an||an.v===null)return;
+  if(an.v<6.5)out.push({q:q,ans:an,area:areaById(L,q.area),score:an.v,typed:S.typed[q.id]||""});
+ });
+ out.sort(function(a,b){return a.score-b.score;});
+ return out;
+}
+function worstIn(areaId){
+ var L=LANES[S.lane],w=null;
+ L.qs.filter(function(q){return q.area===areaId;}).forEach(function(q){
+  var an=S.ans[q.id];if(!an||an.v===null)return;
+  if(w===null||an.v<w)w=an.v;
+ });
+ return w===null?10:w;
+}
+function goalArea(){
+ var L=LANES[S.lane],g=S.ans.goal;if(!g)return null;
+ for(var i=0;i<L.goal.opts.length;i++){if(L.goal.opts[i].t===g.t)return L.goal.opts[i].p;}
+ return null;
+}
+function orderedAreas(){
+ var L=LANES[S.lane];
+ var arr=L.areas.slice().sort(function(a,b){return worstIn(a.id)-worstIn(b.id);});
+ var ga=goalArea(),promoted=false;
+ if(ga&&arr[0].id!==ga){
+  var idx=-1;arr.forEach(function(a,i){if(a.id===ga)idx=i;});
+  if(idx>0){var m=arr.splice(idx,1)[0];arr.unshift(m);promoted=true;}
+ }
+ return {list:arr,promoted:promoted,goalArea:ga};
+}
+function moveFor(a){
+ var L=LANES[S.lane];
+ var qs=L.qs.filter(function(q){return q.area===a.id;});
+ var worst=null;
+ qs.forEach(function(q){var an=S.ans[q.id];if(!an)return;if(worst===null||an.v<S.ans[worst.id].v)worst=q;});
+ if(!worst)worst=qs[0];
+ return {q:worst,score:S.ans[worst.id]?S.ans[worst.id].v:null,work:worst.fix.work,
+         title:worst.fix.closes.split(".")[0]+".",closes:worst.fix.closes,good:worst.fix.good};
+}
+
+var MOVES={
+ ai:{review:{t:"Get an outside read of what exists",why:"Nobody can fix, price or hand over something that has never been read."},
+     safety:{t:"Decide where customer data actually goes",why:"This is the question a customer asks in writing, and today the answer is a guess."},
+     load:{t:"Find out what it holds before a customer does",why:"Capacity you have never tested is not capacity, it is a hope with a login screen."},
+     change:{t:"Make a release boring",why:"Until a change is cheap, the fear decides the roadmap rather than the customer."}},
+ ops:{flow:{t:"Stop the same information being typed twice",why:"The entry point is where every problem further down the line starts."},
+      truth:{t:"Move the trusted number out of the spreadsheet",why:"A number one person maintains is a business one person can stop."},
+      visible:{t:"Let people see the status instead of asking for it",why:"A status chase is a cost nobody logs, so nobody ever fixes it."},
+      adapt:{t:"Put everyday changes in your own hands",why:"This is the one that decides whether anything else you fix survives the year."}},
+ app:{first:{t:"Get a new user to the point inside two minutes",why:"This is where most of the people you will ever lose are lost."},
+      back:{t:"Build the reason people come back",why:"If the product does not earn the second visit, you buy every return forever."},
+      reliable:{t:"Find out it is broken before the review does",why:"A crash you hear about from a review has already cost you the user and the rating."},
+      evidence:{t:"See where people actually drop off",why:"Without this, every improvement is a guess with a budget attached."}}
+};
+var PHASES=[{n:"PROVE IT",w:"Weeks 1 to 4",pc:0.5},{n:"BUILD ON IT",w:"Weeks 5 to 9",pc:0.75},{n:"MAKE IT STICK",w:"Weeks 10 to 13",pc:1}];
+
+function sevOf(v){return v<4?"high":"med";}
+function sevWord(v){return v<4?"High":"Medium";}
+function tierLine(a,o){var s=a.score;return s<4.5?o.lo:(s<7?o.mid:o.hi);}
+function shortNum(n){if(n>=1000000)return(n/1000000).toFixed(1)+"m";if(n>=1000)return Math.round(n/1000)+"k";return String(Math.round(n));}
+
+function trajectory(){
+ var c=cost(),base=(c.unit==="users")?c.lost:c.annual,r=c.recov/100;
+ return {base:base,pts:[{l:"Today",v:base},{l:"Day 30",v:Math.round(base*(1-r*0.5))},{l:"Day 60",v:Math.round(base*(1-r*0.75))},{l:"Day 90",v:Math.round(base*(1-r))}],unit:c.unit};
+}
+function chartSVG(){
+ var t=trajectory(),W=680,H=250,padL=86,padR=26,padT=22,padB=44;
+ var raw=t.base*1.12||1;
+ var mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),step=mag/2;
+ while(raw/step>9)step*=2;
+ var max=Math.ceil(raw/(step*3))*(step*3);
+ if(!isFinite(max)||max<=0)max=1;
+ var iw=W-padL-padR,ih=H-padT-padB;
+ var fmt=function(v){return t.unit==="users"?shortNum(v):CUR.sym+shortNum(v);};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="How the figure falls as each phase lands" style="display:block">';
+ for(var g=0;g<=3;g++){
+  var y=padT+ih*(g/3),val=max*(1-g/3);
+  s+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#E2E3EE" stroke-width="1"/>';
+  s+='<text x="'+(padL-10)+'" y="'+(y+4)+'" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5D5C74">'+fmt(val)+'</text>';
+ }
+ var pts=t.pts.map(function(p,i){return {x:padL+iw*(i/(t.pts.length-1)),y:padT+ih*(1-p.v/max),p:p};});
+ var d=pts.map(function(q,i){return (i?"L":"M")+q.x.toFixed(1)+" "+q.y.toFixed(1);}).join(" ");
+ s+='<path d="'+d+'" fill="none" stroke="#8D86D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+ pts.forEach(function(q,i){
+  s+='<circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="6" fill="#27244E"/>';
+  var anch=i===0?"start":(i===pts.length-1?"end":"middle");
+  s+='<text x="'+q.x.toFixed(1)+'" y="'+(q.y-14).toFixed(1)+'" text-anchor="'+anch+'" font-family="Outfit, sans-serif" font-size="13" font-weight="700" fill="#27244E">'+(t.unit==="users"?num(q.p.v):money(q.p.v))+'</text>';
+  s+='<text x="'+q.x.toFixed(1)+'" y="'+(H-16)+'" text-anchor="'+anch+'" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5D5C74">'+q.p.l+'</text>';
+ });
+ s+='</svg>';
+ return s;
+}
+
+/* ---------- the report ---------- */
+function renderReport(){
+ var L=LANES[S.lane],sc=computeScores(),c=cost(),b=bandFor(sc.weakest.score);
+ var gaps=gapList(),ord=orderedAreas();
+ var isU=(L.unit==="users");
+ var g=S.gate||{first:"",last:"",co:"",email:""};
+ var when=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ var seat=S.ans.seat?S.ans.seat.t:"";
+ var H="";
+
+ /* header */
+ H+='<div class="rhead"><div class="wrap"><div class="meta">'+esc(L.n)+' &middot; Tepia</div>';
+ H+='<h1>'+esc(L.title)+'</h1>';
+ H+='<div class="meta">Prepared for '+esc((g.first+" "+g.last).trim())+' at '+esc(g.co)+' &middot; '+esc(seat)+' &middot; '+when+'</div></div></div>';
+
+ /* verdict strip */
+ H+='<div class="verdictstrip"><div class="wrap">';
+ H+='<div class="vbig"><div><div class="vnum">'+sc.weakest.score.toFixed(1)+'</div><div class="vlab">of 10 &middot; your weakest of four areas</div></div>';
+ H+='<div><div class="vword">'+esc(b.name)+'</div></div></div>';
+ H+='<p class="vmean">'+esc(b.name)+' means: '+esc(b.mean)+' Your weakest area is '+esc(sc.weakest.area.name)+' at '+sc.weakest.score.toFixed(1)+' of 10, and software moves at the speed of its weakest part, which is why the verdict follows that number and not the average.</p>';
+ H+='<div class="ladder">';
+ BANDS.forEach(function(bd){
+  var here=(bd===b);
+  H+='<div class="rung'+(here?" here":"")+'"><div class="r1">'+(here?"YOU ARE HERE &middot; "+sc.weakest.score.toFixed(1):esc(bd.range))+'</div><div class="r2">'+esc(bd.name)+'</div><div class="r3">'+esc(bd.mean)+'</div></div>';
+ });
+ H+='</div>';
+ H+='<p class="stripnote">All four bands are shown, each with what it means rather than only its number range, and your place is marked. It is set by your weakest area, never by your average. The fuller version, with who tends to sit in each band and how far the next one is, is inside Part 1.</p>';
+ H+='</div></div>';
+
+ /* walkthrough */
+ var stops=[["The verdict","3 min"],[isU?"What it costs in people":"What it costs","4 min"],["Every gap, and its fix","5 min"],["The first 90 days","3 min"],["Where every answer went","2 min"]];
+ H+='<div class="walk noprint"><div class="wrap"><div class="kick">17 minute walkthrough</div>';
+ H+='<p class="sm mut" style="max-width:76ch;margin:0">Short on time, or going through this with somebody else? Five stops, in the order the conversation actually runs. Nothing is hidden, this is just a path through it.</p>';
+ H+='<div class="stops">';
+ stops.forEach(function(st,i){H+='<button type="button" class="stop" data-jump="part'+(i+1)+'"><div class="n">'+(i+1)+'</div><div class="t">'+esc(st[0])+'</div><div class="m">'+st[1]+'</div></button>';});
+ H+='</div></div></div>';
+
+ /* one line what this is */
+ H+='<div class="wrap" style="padding-top:26px">';
+ H+='<div class="box tint"><p class="sm" style="margin:0"><strong>What this check is, in one line.</strong> '+esc(L.what)+' It is free, it is not an install and it commits you to nothing. It is also not Tepia\u2019s Request For Quote form, which prices a build. This sits in front of that and tells you whether a build is the right answer at all this year.</p></div>';
+ H+='<p class="xs mut" style="margin-top:10px">'+(LIVE.on?'Your details have reached Tepia\u2019s team. Use Download this report at the end to keep a copy.':'This build is running as a standalone file, so your details have reached this page and nowhere else. Use Download this report at the end to keep a copy.')+'</p>';
+ H+='</div>';
+
+ H+='<div class="wrap">';
+ H+=part1(L,sc,c,b,gaps,ord,isU);
+ H+=part2(L,sc,c,isU);
+ H+=part3(L,sc,c,gaps,isU);
+ H+=part4(L,sc,c,ord,isU);
+ H+=part5(L,sc,c,isU);
+ H+=appendix(L,sc,c,isU);
+ H+=closing(L,sc,c,isU);
+ H+='</div>';
+
+ $("report").innerHTML=H;
+ show("report");
+ wireReport();
+ goTop();
+}
+
+function part1(L,sc,c,b,gaps,ord,isU){
+ var H='<section class="part" id="part1"><div class="pnum">Part 1 &middot; The diagnosis</div><h2>Where the work is actually happening</h2>';
+ H+='<p class="plede">Four areas, each scored 1 to 10 from the options you tapped. This part works at area level. Part 3 goes down to the individual answer. The verdict follows your weakest area rather than the average, because a product runs at the speed of the slowest thing in it, and averaging that away is how it stays invisible.</p>';
+
+ var readyCount=0;L.qs.forEach(function(q){var a=S.ans[q.id];if(a&&a.v>=6.5)readyCount++;});
+ var scored=0;L.qs.forEach(function(q){if(S.ans[q.id])scored++;});
+ var pk=(sc.weakest.score<=5);
+ H+='<div class="fifteen"><div class="kick">Your diagnosis in 15 seconds</div><ul>';
+ if(isU){
+  H+='<li>On your own figures you are losing about <strong>'+num(c.lost)+' people a year</strong>, which is '+num(c.perMonth)+' a month walking away after arriving. The arithmetic is printed in Part 2 and every input in it can be changed.</li>';
+ }else{
+  H+='<li>Standing still costs an estimated <strong>'+money(c.annual)+' a year</strong> in team time alone, worked out from your own figures. The arithmetic is printed in Part 2 and every input in it can be changed.</li>';
+ }
+ H+='<li>Of the '+scored+' answers scored, <strong>'+gaps.length+' of '+scored+'</strong> came in under 6.5 of 10, which is what this report counts as a gap. Every one is named in Part 3.</li>';
+ H+='<li>Your weakest of four areas is <strong>'+esc(sc.weakest.area.name)+' at '+sc.weakest.score.toFixed(1)+' of 10</strong>, which lands in '+esc(b.name)+': '+esc(b.mean.charAt(0).toLowerCase()+b.mean.slice(1))+'</li>';
+ H+='<li>This is a <strong>'+(pk?"painkiller":"vitamin")+'</strong>: '+(pk?"it is costing you now, not insuring you for later":"nothing is failing, and the work strengthens a position that is already sound")+'. Both terms are defined further down this part.</li>';
+ var goalTxt=S.ans.goal?S.ans.goal.t:"";
+ H+='<li>Everything below is filtered through the outcome you picked: <strong>'+esc(goalTxt)+'</strong></li>';
+ H+='</ul></div>';
+
+ /* tiles */
+ H+='<h3 style="margin-top:28px">The numbers behind that verdict, one line each</h3><div class="tiles">';
+ if(isU){
+  H+=tile("People lost a year",num(c.lost),"From your own two figures. Not a Tepia estimate.");
+  H+=tile("People lost a month",num(c.perMonth),"Arrived, then gone within about a month.");
+ }else{
+  H+=tile(L.costName,money(c.annual),"A year, from your own figures. Not a Tepia price and not a quote.");
+  H+=tile("Every month it continues",money(c.monthly),"Each month nothing changes spends it again.");
+ }
+ H+=tile("Gaps found",String(gaps.length),"Answers that scored under 6.5 of 10. Each one is named and fixed in Part 3.");
+ H+=tile("Answers already strong",readyCount+" of "+scored,"Scored answers at 6.5 or above. These are the parts you do not need to touch.");
+ H+=tile("Overall build score",Math.round(sc.avg*10)+"%","The average of your four area scores. 70% and above is strong. The verdict deliberately does not use this.");
+ H+=tile("Weakest area against reference",(sc.weakest.score-6).toFixed(1)+" pts","Against a stated planning value of 6.0 of 10. A planning value, not a measured industry survey.");
+ H+='</div>';
+
+ /* ladder with who + distance */
+ H+='<h3 style="margin-top:28px">Where you sit, and who else is there</h3>';
+ H+='<p class="sm mut">The same four bands as the strip at the top, with the two things the strip does not carry: who tends to sit in each one, and how far you are from the rung above. A 10 does not exist. The gap to 10 is the gap the plan in Part 4 sets out to close.</p>';
+ H+='<div class="grid2" style="margin-top:12px">';
+ BANDS.forEach(function(bd,i){
+  var here=(bd===b);
+  var dist="";
+  if(i<BANDS.length-1&&BANDS[i+1]===b){dist='<p class="xs" style="margin:8px 0 0;color:var(--purpled);font-weight:600">The next rung up. You are '+(bd.min-sc.weakest.score).toFixed(1)+' points on '+esc(sc.weakest.area.name)+' from here.</p>';}
+  H+='<div class="box '+(here?"tint":"plain")+'"><div class="kick">'+(here?"You are here &middot; "+sc.weakest.score.toFixed(1):esc(bd.range))+'</div><h4>'+esc(bd.name)+'</h4><p class="sm" style="margin:0">'+esc(bd.who)+'</p>'+dist+'</div>';
+ });
+ H+='</div>';
+
+ /* area cards */
+ H+='<h3 style="margin-top:30px">The four areas, each scored from your own answers</h3>';
+ H+='<p class="sm mut">Each area runs 1 to 10 and says what a 1 and a 10 look like, so the number has something to mean. Under each one, every answer that fed it is shown as its own scored row, so nothing is averaged out of sight. The shaded band on each bar marks 4 to 7, which is where most teams land.</p>';
+ var estAny=false;
+ sc.areas.forEach(function(a){if(a.est)estAny=true;});
+ if(estAny)H+='<p class="xs mut">One or more areas below are marked with the approximate sign. That means you answered those questions only in your own words, so the score shown is estimated from your other areas rather than measured.</p>';
+ sc.areas.forEach(function(a){
+  var weak=(a===sc.weakest);
+  var cls=a.score<4.5?"low":(a.score>=7?"hi":"");
+  H+='<div class="areacard"><div class="arow"><div><span class="aname">'+esc(a.area.name)+'</span>'+(weak?'<span class="aweak">Weakest</span>':'')+
+     '<div class="sm mut" style="margin-top:2px">'+esc(a.area.def)+'</div></div>'+
+     '<div class="ascore">'+(a.est?"\u2248 ":"")+a.score.toFixed(1)+' <span class="xs mut" style="font-weight:500">of 10</span></div></div>';
+  H+='<div class="abar"><span class="band"></span><i class="'+cls+'" style="width:'+Math.max(3,a.score*10)+'%"></i></div>';
+  H+='<div class="anch"><strong>1 looks like:</strong> '+esc(a.area.a1)+'</div>';
+  H+='<div class="anch"><strong>10 looks like:</strong> '+esc(a.area.a10)+'</div>';
+  a.rows.forEach(function(r){
+   var scls=r.score===null?"":(r.score<4.5?"low":(r.score>=7?"hi":""));
+   H+='<div class="qrow"><div><div class="qq">'+esc(r.q.title)+'</div>'+
+      '<div class="qa">'+(r.ans?"from your answer: \u201C"+esc(r.ans.t)+"\u201D":"answered in your own words only, so not scored")+'</div>'+
+      (r.typed?'<div class="qa"><span class="tagtiny">TYPED</span> \u201C'+esc(r.typed)+'\u201D</div>':'')+
+      '</div><div class="qs '+scls+'">'+(r.score===null?"\u2013":r.score.toFixed(1))+'</div></div>';
+  });
+  H+='</div>';
+ });
+
+ /* journey */
+ H+='<h3 style="margin-top:28px">The same four scores, laid along the journey</h3>';
+ H+='<p class="sm mut">Nothing here is estimated or benchmarked. It is your own four scores, put in the order you meet them. Tap a stage to see which answers set it.</p>';
+ H+='<div class="journey">';
+ sc.areas.forEach(function(a,i){
+  var rows=a.rows.filter(function(r){return r.ans;}).map(function(r){return "\u201C"+esc(r.ans.t)+"\u201D at "+r.score.toFixed(1);}).join(" &middot; ");
+  H+='<button type="button" class="jst" aria-expanded="false"><div class="jn">'+esc(a.area.stage)+'</div><div class="jt">'+esc(a.area.name)+'</div>'+
+     '<div class="jv" style="color:'+(a.score<4.5?"var(--oranged)":(a.score>=7?"var(--greend)":"var(--ink)"))+'">'+a.score.toFixed(1)+' of 10</div>'+
+     '<div class="jdet">'+(rows||"Answered in your own words only.")+'</div></button>';
+ });
+ H+='</div>';
+ H+='<div class="grid4" style="margin-top:8px">';
+ sc.areas.forEach(function(a){
+  H+='<div class="tile"><div class="tl">'+esc(a.area.other.label)+'</div><div class="tn" style="margin-top:6px;font-size:13.5px;color:var(--ink2)">'+esc(tierLine(a,a.area.other))+'</div></div>';
+ });
+ H+='</div>';
+ H+='<p class="xs mut" style="margin-top:8px">Those four are not extra findings. They are the same four scores seen from the other end: what it feels like from outside the team.</p>';
+
+ /* painkiller */
+ H+='<h3 style="margin-top:28px">Painkiller or vitamin</h3>';
+ H+='<div class="box"><p class="sm" style="margin-bottom:8px">Is this costing you now, or is it insurance for later?</p><ul class="sm" style="margin:0 0 10px;padding-left:20px">'+
+    '<li><strong>Painkiller:</strong> an active weakness spending money or time every month. Fixing it removes a cost you are already paying.</li>'+
+    '<li><strong>Vitamin:</strong> nothing is failing. The work strengthens a position that is already sound. Insurance for later.</li></ul>'+
+    '<p class="sm" style="margin:0"><strong>The printed rule:</strong> a weakest area of 5 or below is a painkiller, above 5 is a vitamin. Yours is a '+(sc.weakest.score<=5?"painkiller":"vitamin")+', because '+esc(sc.weakest.area.name)+' sits at '+sc.weakest.score.toFixed(1)+'.</p></div>';
+
+ /* first move */
+ var first=ord.list[0],mv=MOVES[L.id][first.id];
+ H+='<h3 style="margin-top:28px">Your first move</h3>';
+ H+='<div class="box good"><div class="kick g">Start here</div><h3 style="margin-bottom:6px">'+esc(mv.t)+'</h3>';
+ H+='<p class="sm">One contained piece of work, measured before and after against the figures in Part 2, so the approach proves itself on your own numbers before anything bigger is committed to. The full order, and the one line rule behind it, is at the top of Part 4.</p>';
+ if(ord.promoted){
+  H+='<p class="sm" style="margin:0"><strong>Worth naming:</strong> this is not your weakest area. '+esc(sc.weakest.area.name)+' is, at '+sc.weakest.score.toFixed(1)+'. '+esc(first.name)+' goes first because it is the area that directly serves the outcome you picked, and '+esc(sc.weakest.area.name)+' follows immediately behind it in Part 4 rather than being dropped.</p>';
+ }else{
+  H+='<p class="sm" style="margin:0"><strong>Why this one:</strong> '+esc(mv.why)+'</p>';
+ }
+ H+='</div>';
+ H+='<p class="sm mut" style="margin-top:22px">That is the diagnosis. Next: what standing still costs.</p>';
+ return H+'</section>';
+}
+function tile(l,v,n){return '<div class="tile"><div class="tl">'+esc(l)+'</div><div class="tv">'+v+'</div><div class="tn">'+esc(n)+'</div></div>';}
+
+function readsFor(id){
+ var L=LANES[S.lane],qs=moneyQs(L),r=null;
+ qs.forEach(function(q){if(q.id===id)r=q;});
+ return r;
+}
+function part2(L,sc,c,isU){
+ var H='<section class="part" id="part2"><div class="pnum">Part 2 &middot; '+(isU?"The count":"The cost")+'</div><h2>'+esc(L.costTitle.charAt(0)+L.costTitle.slice(1).toLowerCase())+'</h2>';
+ H+='<p class="plede">'+esc(L.costLead)+' Nothing here is invented, nothing here is a Tepia price, and every step of the sum is printed so you can check it or change it.</p>';
+ H+='<h3>The number, and exactly where it came from</h3><div class="working"><ul>';
+ var qs=moneyQs(L);
+ qs.forEach(function(q){
+  var an=S.ans[q.id];
+  if(q.id==="v3")return;
+  H+='<li>We asked '+esc(q.title.replace(/\?$/,"").toLowerCase())+' &middot; you answered \u201C'+esc(an?an.t:"nothing")+'\u201D &middot; read as <strong>'+esc(an?q.reads(an.v):"a default")+'</strong></li>';
+ });
+ if(isU){
+  H+='<li>People arriving a year: '+num(c.inst)+' a month &times; 12 = <strong>'+num(c.inst*12)+'</strong></li>';
+  H+='<li>People still there after a month: '+num(c.inst*12)+' &times; '+Math.round(c.ret*100)+'% = <strong>'+num(c.kept)+'</strong></li>';
+  H+='<li>People lost a year: '+num(c.inst*12)+' &minus; '+num(c.kept)+' = <strong>'+num(c.lost)+'</strong></li>';
+ }else{
+  H+='<li>Hours a year: '+c.ppl+' '+plural(c.ppl,"person","people")+' &times; '+c.hrs+' hours a week &times; 46 working weeks = <strong>'+num(c.hours)+' hours</strong></li>';
+  H+='<li>Cost a year: '+num(c.hours)+' hours &times; '+money(c.rate)+' = <strong>'+money(c.annual)+'</strong></li>';
+ }
+ H+='</ul>';
+ H+='<div class="bignum">'+(isU?num(c.lost):money(c.annual))+'</div>';
+ H+='<p class="sm" style="margin:0">'+(isU?"People a year who arrive and do not stay. Your figures, our arithmetic, no guarantees.":"A year, on the current way of working. Your figures, our arithmetic, no guarantees.")+'</p></div>';
+
+ H+='<div class="box" style="margin-top:16px"><p class="sm" style="margin:0"><strong>Why there is one number here and not a range.</strong> You answered in bands. Rather than multiply the bottom of every band together and then the top of every band, which produces a spread so wide it stops meaning anything, we take the middle of each band and print what we read it as. If the middle is wrong for you, move it below and everything on this page follows.</p></div>';
+
+ /* levers */
+ H+='<h3 style="margin-top:26px">Your figures, adjustable</h3>';
+ H+='<p class="sm mut">Move any of these and the number above, the phase figures and the chart in Part 4 all update. Nothing is saved, and the copy you download keeps whatever you set here.</p>';
+ H+='<div class="levers">';
+ if(isU){
+  H+=slider("inst","New people a month","What actually arrives",c.inst,20,5000,20,num(c.inst));
+  H+=slider("ret","Still there after a month","The share who stay",Math.round(c.ret*100),1,90,1,Math.round(c.ret*100)+"%");
+ }else{
+  H+=slider("ppl","People involved","Anybody who does this regularly",c.ppl,1,20,1,c.ppl+" "+plural(c.ppl,"person","people"));
+  H+=slider("hrs","Hours each a week","Per person, not the total",c.hrs,0.5,25,0.5,c.hrs+" hours");
+  H+=slider("rate","Cost of an hour, all in","Salary plus the costs on top",c.rate,20,400,5,money(c.rate));
+ }
+ H+='</div>';
+ if(!isU){
+  H+='<p class="xs mut" style="margin-top:10px">One honest note on the currency buttons at the top of the page. They change the symbol and the bands offered, not an exchange rate. Set the hourly figure to what an hour actually costs you in the currency you picked.</p>';
+ }
+
+ /* tiles */
+ H+='<div class="tiles" style="margin-top:18px">';
+ if(isU){
+  H+=tile("People lost a year",num(c.lost),"The figure Part 4 starts from.");
+  H+=tile("People lost a month",num(c.perMonth),"Every month it continues loses that again.");
+  H+=tile("People who do stay",num(c.kept),"A year. This is the part that is already working.");
+  H+=tile("Share who stay",Math.round(c.ret*100)+"%","Straight from the band you tapped.");
+ }else{
+  H+=tile("Midpoint used everywhere else",money(c.annual),"The figure Part 4 starts from.");
+  H+=tile("Every month it continues",money(c.monthly),"Each month nothing changes spends it again.");
+  H+=tile(L.hoursName,num(c.hours),"Across the whole team, on work that produces nothing new.");
+  H+=tile("Per person a year",money(Math.round(c.annual/c.ppl)),"Before anybody adjusts anything.");
+ }
+ H+='</div>';
+
+ /* users lane refusal / optional money */
+ if(isU){
+  H+='<div class="box warn" style="margin-top:18px"><div class="kick o">Counted, deliberately not priced</div>';
+  H+='<p class="sm">This report will not put a currency figure on a lost user unless you supply one, because doing so honestly needs three things we do not have and are not going to guess:</p>';
+  H+='<ul class="sm" style="margin:0 0 8px;padding-left:20px"><li>What one retained user is actually worth to you over their life.</li><li>How much of the leaving is caused by the product rather than by price, market or timing.</li><li>What it cost you to acquire each of those people in the first place.</li></ul>';
+  if(c.val){
+   H+='<p class="sm" style="margin:0"><strong>You did give us one of them.</strong> At '+money(c.val)+' an active user a month, '+num(c.lost)+' people a year is <strong>'+money(c.annual)+'</strong>, counting one year of that value each. That last part is an assumption of ours, not a figure you gave us, which is why it sits here rather than in the headline. The headline stays in people.</p>';
+  }else{
+   H+='<p class="sm" style="margin:0">You told us you have never worked out what an active user is worth a month, so this report says so and stops there. The headline stays in people, which is a number you can stand behind.</p>';
+  }
+  H+='</div>';
+ }
+
+ /* not counted */
+ H+='<h3 style="margin-top:26px">What is deliberately not in this number</h3>';
+ H+='<p class="sm mut">Only the thing you measured yourself is counted. All of the following are real, none of them are in the figure above, because you did not price them and we are not going to invent them for you.</p>';
+ H+='<ul class="sm" style="padding-left:20px">';
+ L.notCounted.forEach(function(x){H+='<li>'+esc(x)+'</li>';});
+ H+='</ul>';
+ H+='<p class="sm mut" style="margin-top:18px">That is what it costs. Part 3 names every gap behind it, and what closes each one.</p>';
+ return H+'</section>';
+}
+function slider(k,label,help,val,min,max,step,out){
+ return '<div class="lev"><label for="lv_'+k+'">'+esc(label)+'</label><div class="lh">'+esc(help)+'</div>'+
+  '<input type="range" id="lv_'+k+'" data-lev="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">'+
+  '<output>'+esc(out)+'</output></div>';
+}
+
+function caveats(L,sc){
+ var out=[],a=function(id){return S.ans[id]?S.ans[id].t:"";};
+ var weakChange=null;
+ sc.areas.forEach(function(x){if(x.area.id==="change"||x.area.id==="adapt")weakChange=x.score;});
+ if(L.id==="ai"){
+  var built=a("built"),live=a("live");
+  out.push(["Nothing here says the tool was the wrong choice.","You told us the product was built with \u201C"+built+"\u201D. Getting to something working quickly is an advantage, not a mistake, and Tepia builds with AI throughout its own delivery. What this report is about is the part that AI does not finish on its own: whether anybody has read it, whether the data path was decided, whether it holds under load and whether it can be changed safely. That is the last twenty percent, and it is engineering work rather than prompting work."]);
+  if(live.indexOf("Not live")===0){
+   out.push(["You are not live yet, and that is the cheap moment.","Every gap below costs a fraction of what it costs once customers are on it. Nothing in this report is urgent in the way it would be with paying users, and the honest advice is to close the Safety and Review gaps before launch rather than after, because after is when they get expensive."]);
+  }else if(live.indexOf("Live with paying")===0){
+   out.push(["You are live with paying customers, which changes the order.","Anything that could lose or expose customer data comes before anything that makes the team faster. The plan in Part 4 follows that rule even where a different area scored lower."]);
+  }
+  if(weakChange!==null&&weakChange<4.5){
+   out.push(["We would push back on a rebuild, even if you asked for one.","Your Change score is "+weakChange.toFixed(1)+" of 10. A team that cannot safely change what it has is not a team that should be attempting a full rewrite this year. Everything below is designed to work on what already exists."]);
+  }
+ }else if(L.id==="ops"){
+  out.push(["Nothing here asks you to rip anything out.","You told us you are running on \u201C"+a("stack")+"\u201D. The version we would put to you first sits alongside what you already have and takes the manual work out of it. Where an integration is involved it is a scoping conversation rather than a switch, and we would rather say that here than let you find it out in month three."]);
+  if(a("tried").indexOf("stalled")>-1){
+   out.push(["Somebody has tried this before and it stalled.","That matters more than the technology does. A stalled attempt sets the internal price of ever trying again, so the first phase below is deliberately small and measurable, because the thing you actually need first is a win that people can point at."]);
+  }
+  if(weakChange!==null&&weakChange<4.5){
+   out.push(["Start smaller than you are probably being sold.","Your Change score is "+weakChange.toFixed(1)+" of 10, which says the last change was painful. That is a reason to start with one contained piece of work, not a reason to wait, because waiting does not raise that number."]);
+  }
+ }else{
+  var own=a("owner"),plat=a("plat");
+  if(own.indexOf("no longer")>-1){
+   out.push(["The first question is not design, it is ownership.","You told us the app is maintained by an agency you no longer work with. Before anything below can happen, somebody needs to confirm you hold the code, the store accounts, the signing certificates and the analytics. If you do not, that is the whole of week one, and it is worth knowing now rather than in month two."]);
+  }else{
+   out.push(["Nothing here is a case for rebuilding the app.","You told us it is maintained by \u201C"+own+"\u201D. Everything below is work on the product you already have. A rebuild is occasionally the right answer, and if it is, it should be argued from the evidence in Part 3 rather than from the fact that the app is old."]);
+  }
+  if(plat==="Both"||plat.indexOf("plus a web")>-1){
+   out.push(["You are on more than one platform, so every fix lands more than once.","You told us \u201C"+plat+"\u201D. That does not change what needs doing, it changes how it gets sequenced, which is why the phases below deliberately prove a change on one platform before it is carried to the other."]);
+  }
+  var rel=null;sc.areas.forEach(function(x){if(x.area.id==="reliable")rel=x.score;});
+  if(rel!==null&&rel<4.5){
+   out.push(["Reliability comes before anything cosmetic.","Your Reliability score is "+rel.toFixed(1)+" of 10. There is no point improving a screen that crashes on the way to it, so the plan puts stability first even where a design gap scored lower."]);
+  }
+ }
+ return out;
+}
+
+function part3(L,sc,c,gaps,isU){
+ var H='<section class="part" id="part3"><div class="pnum">Part 3 &middot; The fix map</div><h2>Every gap, and the thing that closes it</h2>';
+ H+='<p class="plede">This part works at answer level: one card for every single answer that scored under 6.5, worst first, each in exactly the same format. Part 1 worked at area level, which is what stops these two reading as the same list twice. There are no packages and no price list anywhere, because the shape of anything beyond this is a conversation rather than a number on a web page. A gap with no named fix is just a complaint, so every card names both the work and who owns it.</p>';
+
+ H+='<h3>The parts of Tepia doing the work</h3>';
+ H+='<p class="sm mut">Every fix below names one or more of these, so accountability is never vague. None of them carries a price in this report.</p>';
+ H+='<div class="modlist">';
+ Object.keys(MODULES).forEach(function(k){H+='<div class="mod"><div class="mn">'+esc(MODULES[k].n)+'</div><div class="md">'+esc(MODULES[k].d)+'</div></div>';});
+ H+='</div>';
+
+ var cav=caveats(L,sc);
+ H+='<h3 style="margin-top:26px">'+cav.length+' honest '+plural(cav.length,"caveat","caveats")+' before the map</h3>';
+ cav.forEach(function(x,i){
+  H+='<div class="box warn" style="margin-bottom:10px"><h4>'+(i+1)+'. '+esc(x[0])+'</h4><p class="sm" style="margin:0">'+esc(x[1])+'</p></div>';
+ });
+
+ H+='<h3 style="margin-top:26px">Every gap, in your own words &middot; '+gaps.length+' found</h3>';
+ H+='<div class="box" style="margin-bottom:16px"><p class="sm" style="margin:0"><strong>What counts as a gap, and how these are ordered.</strong> Every scored answer that came in under 6.5 of 10 is a gap. Under 4 is High severity, 4 to 6.5 is Medium, and they run worst first. The unit here is one answer, not one area. Every gap gets the same card: no gap gets a shorter version than another, because if it was worth flagging it is worth naming the fix and the owner. It is a directional list to prioritise a conversation, not a substitute for an engineer spending a day inside your product.</p></div>';
+ if(!gaps.length){
+  H+='<div class="box good"><p class="sm" style="margin:0">Nothing scored under 6.5, so there are no gap cards. That is a real result rather than a formatting accident. The plan in Part 4 still runs, and it works on raising your weakest area rather than on closing a failure.</p></div>';
+ }
+ gaps.forEach(function(gp,i){
+  var sv=sevOf(gp.score);
+  H+='<div class="gap"><div class="gaphead"><div><span class="gl">Gap '+(i+1)+' of '+gaps.length+'</span> &middot; <span class="ga">'+esc(gp.area.name)+'</span></div><span class="pill '+sv+'">'+sevWord(gp.score)+' severity</span></div>';
+  H+='<div class="gapbody"><div class="gapcol"><h4>What you told us</h4>';
+  H+='<div class="quote">\u201C'+esc(gp.ans.t)+'\u201D</div>';
+  H+='<div class="lb">In answer to</div><div class="vv">'+esc(gp.q.title)+'</div>';
+  H+='<div class="lb">Flagged in</div><div class="vv">'+esc(gp.area.name)+', Part 1, scoring '+areaScoreOf(sc,gp.area.id).toFixed(1)+' of 10</div>';
+  H+='<div class="lb">This answer scored</div><div class="vv">'+gp.score.toFixed(1)+' of 10, which is what puts it on this list. Anything under 6.5 is a gap.</div>';
+  H+='<div class="lb">Severity, and why</div><div class="vv">'+sevWord(gp.score)+', because it came in '+(gp.score<4?"under 4":"between 4 and 6.5")+'.</div>';
+  H+='<div class="lb">Why it hurts</div><div class="vv">'+esc(gp.q.fix.hurts)+'</div>';
+  if(gp.typed)H+='<div class="lb">Your own words</div><div class="vv">\u201C'+esc(gp.typed)+'\u201D <span class="tagtiny">TYPED &middot; NOT SCORED</span></div>';
+  H+='</div><div class="gapcol"><h4>The fix, and who owns it</h4>';
+  H+='<div class="lb">The work</div><div class="vv"><strong>'+esc(modNames(gp.q.fix.work))+'</strong></div>';
+  H+='<div class="lb">Why it closes this</div><div class="vv">'+esc(gp.q.fix.closes)+'</div>';
+  H+='<div class="lb">What good looks like</div><div class="vv">'+esc(gp.q.fix.good)+'</div>';
+  H+='</div></div></div>';
+ });
+ H+='<p class="sm mut" style="margin-top:14px">A map is not a plan. Part 4 sequences it.</p>';
+ return H+'</section>';
+}
+function areaScoreOf(sc,id){var v=6;sc.areas.forEach(function(a){if(a.area.id===id)v=a.score;});return v;}
+
+function part4(L,sc,c,ord,isU){
+ var t=trajectory(),unitName=isU?"people lost a year":"cost";
+ var H='<section class="part" id="part4"><div class="pnum">Part 4 &middot; The plan</div><h2>The first 90 days</h2>';
+ H+='<p class="plede">One move first, then ninety days in a stated order. This part works in phases. Every phase names the part of Tepia doing the work, and every phase is filtered through the outcome you gave us.</p>';
+
+ H+='<div class="box"><p class="sm" style="margin:0"><strong>The rule behind the order, in one line so you can check it.</strong> The order runs from the area holding your single worst answer, then the next worst, and so on. Not from an average, because the verdict is not an average either, and not from a weighted score we invented, because a weight you cannot check is only our opinion with decimal places on it.'+
+  (ord.promoted?' <br><br><strong>The one stated exception, and it applied here.</strong> The outcome you picked was \u201C'+esc(S.ans.goal?S.ans.goal.t:"")+'\u201D, which is served directly by '+esc(ord.list[0].name)+'. That moves '+esc(ord.list[0].name)+' to the front. Without it the order would have started with '+esc(sc.weakest.area.name)+', which now sits second.':' The one stated exception is that if the outcome you picked is served directly by a different area, that area moves to the front. It did not apply here, because the area serving your outcome already held the worst answer.')+'</p></div>';
+
+ H+='<h3 style="margin-top:24px">Your twelve month outcome, in your words</h3>';
+ H+='<div class="box tint"><div class="quote" style="border-color:var(--purple)">\u201C'+esc(S.ans.goal?S.ans.goal.t:"")+'\u201D</div><p class="sm" style="margin:0">We asked what one outcome you most want in the next twelve months. If a step below does not serve this, it did not make the plan.</p></div>';
+
+ /* today / day 90 */
+ var worstThree=[];
+ ord.list.slice(0,3).forEach(function(a){
+  var q=null,lo=null;
+  L.qs.filter(function(x){return x.area===a.id;}).forEach(function(x){var an=S.ans[x.id];if(!an)return;if(lo===null||an.v<lo){lo=an.v;q=x;}});
+  worstThree.push({area:a,q:q,ans:q?S.ans[q.id]:null,score:lo});
+ });
+ H+='<div class="grid2" style="margin-top:16px">';
+ H+='<div class="state"><div class="kick o">Today &middot; current state</div><ul>';
+ worstThree.forEach(function(w){if(w.ans)H+='<li><strong>'+esc(w.q.title)+'</strong><br>'+esc(w.ans.t)+'</li>';});
+ H+='</ul><p class="sm" style="margin:10px 0 0">In one sentence: '+esc(S.gate?S.gate.co:"your team")+' has something real running, and it leans on '+esc(sc.weakest.area.name)+' at '+sc.weakest.score.toFixed(1)+' of 10, with the '+unitName+' in Part 2 recurring whether or not anybody measures it.</p></div>';
+ H+='<div class="state"><div class="kick g">Day 90 &middot; future state</div><ul>';
+ H+='<li><strong>'+esc(MOVES[L.id][ord.list[0].id].t)+'</strong> delivered as one contained piece of work, with a measured before and after against the Part 2 figures.</li>';
+ H+='<li><strong>'+esc(MOVES[L.id][ord.list[1].id].t)+'</strong> underway with a named owner, rather than waiting on a hire.</li>';
+ H+='<li>The people doing the work using one agreed way of recording it, so nobody argues about which version is right.</li>';
+ H+='<li>The next move chosen from evidence in this report rather than from whatever went wrong that week.</li>';
+ H+='</ul><p class="sm" style="margin:10px 0 0">In one sentence: by day 90 the case argues itself, because the measured fix, the second move and the shared way of working already exist.</p></div>';
+ H+='</div>';
+
+ /* phases */
+ H+='<h3 style="margin-top:26px">Three phases, each with a named owner</h3>';
+ H+='<p class="sm mut">The sequence runs the order stated above exactly. Every phase names the part of Tepia doing the work, so nothing is ownerless.</p>';
+ ord.list.slice(0,3).forEach(function(a,i){
+  var mv=MOVES[L.id][a.id],ph=PHASES[i],cum=Math.round(c.recov*ph.pc);
+  var saved=Math.round((isU?c.lost:c.annual)*cum/100);
+  var why;
+  if(i===0){why=ord.promoted?"This goes first because it is the area that directly serves the outcome you picked, and proving it there is what earns the room for everything after it.":"This is where your single worst answer lives, so every later phase gets easier once it has landed.";}
+  else if(i===1)why="With the first move proven, this one lands on ground that has already been cleared, and it is the one people outside the team notice first.";
+  else why="This is the one that decides whether any of the others survive after the attention moves on.";
+  H+='<div class="phase"><div class="phhead"><div><span class="phtag">'+ph.n+'</span> <span class="phwk">'+ph.w+'</span><h3 style="margin:8px 0 0">'+esc(mv.t)+'</h3></div></div>';
+  H+='<div class="phown">Delivered by: '+esc(modNames(moveWork(L,a)))+'</div>';
+  H+='<p class="sm">'+esc(why)+' '+esc(mv.why)+'</p>';
+  H+='<p class="sm" style="margin:0"><strong>Cumulative '+(isU?"people kept":"cost avoided")+' by the end of this phase:</strong> about '+cum+'% of the Part 2 figure, roughly '+(isU?num(saved)+" people":money(saved))+'. An estimate, from your own figures, under the stated assumption below the chart.</p></div>';
+ });
+ var fourth=ord.list[3],mv4=MOVES[L.id][fourth.id];
+ H+='<div class="phase later"><div class="phhead"><div><span class="phtag">FOLLOWS THE 90 DAYS</span><h3 style="margin:8px 0 0">'+esc(mv4.t)+'</h3></div></div>';
+ H+='<div class="phown">Delivered by: '+esc(modNames(moveWork(L,fourth)))+'</div>';
+ H+='<p class="sm" style="margin:0">Fourth because its worst answer scored '+worstIn(fourth.id).toFixed(1)+', higher than the three above it. It is not dropped and it is not less real. It simply follows, and it is listed here so nothing is quietly hidden by being left out.</p></div>';
+
+ /* chart */
+ H+='<h3 style="margin-top:26px">The trajectory: what standing still '+(isU?"loses":"costs")+' at each milestone</h3>';
+ H+='<div class="chartwrap">'+chartSVG()+'</div>';
+ H+='<div class="box"><p class="sm"><strong>How to read it.</strong> The line starts at your Part 2 figure of '+(isU?num(c.lost)+" people":money(c.annual))+' and falls as each phase lands. Each dot is a milestone and lower is better. In your own numbers: day 90 = '+(isU?num(c.lost):money(c.annual))+' &times; (1 &minus; '+c.recov+'%) = <strong>'+(isU?num(t.pts[3].v)+" people":money(t.pts[3].v))+'</strong> still going out of the door.</p>';
+ H+='<p class="sm" style="margin:0"><strong>What drives the line:</strong> the three phases directly above, in the same order. Each drop is a phase landing, and nothing else moves it.</p></div>';
+ H+='<div class="box tint" style="margin-top:12px"><div class="kick">This one is our assumption, not your number</div>';
+ H+='<div class="levers">'+slider("rec","Share recovered by day 90","A planning assumption you can move, not a Tepia promise",c.recov,5,60,5,c.recov+"%")+'</div>';
+ H+='<p class="sm" style="margin:10px 0 0">Tepia publishes no recovery figure for this, so rather than borrow a number from somewhere it does not belong, the default is set deliberately low at 30% and the ceiling is capped at 60%. The three phases take 50%, 75% and 100% of whatever you set.</p></div>';
+ H+='<div class="tiles">';
+ H+=tile(isU?"Kept by day 30":"Recovered by day 30",isU?num(c.lost-t.pts[1].v):money(c.annual-t.pts[1].v),"Cumulative, once phase one lands.");
+ H+=tile(isU?"Kept by day 90":"Recovered by day 90",isU?num(c.lost-t.pts[3].v):money(c.annual-t.pts[3].v),"Cumulative, across all three phases.");
+ H+=tile(isU?"Still lost at day 90":"Still going out at day 90",isU?num(t.pts[3].v):money(t.pts[3].v),"What is left, so nobody claims it all disappears.");
+ H+='</div>';
+
+ /* start small */
+ var mv1=MOVES[L.id][ord.list[0].id];
+ H+='<h3 style="margin-top:26px">Start small, stack wins</h3>';
+ H+='<div class="box good"><h4>A two week version of phase one, on one thing only</h4>';
+ H+='<p class="sm">The smallest possible version of '+esc(mv1.t.toLowerCase())+'. Pick one flow, one screen or one process, run it for two weeks, and measure exactly two things against Part 2: '+(isU?"how many new people reach the main action, and how many of them are still there a fortnight later":"the hours going into it, and how many times somebody had to redo something")+'. Nothing rolled out, nothing replaced, nothing committed. Small enough to say yes to this month, real enough to change what next quarter looks like.</p>';
+ H+='<p class="sm" style="margin:0">If it does not move the number, you have lost two weeks and learned something true. That is the point of running it small.</p></div>';
+
+ H+='<div class="grid2" style="margin-top:16px">';
+ H+='<div class="box plain"><div class="kick s">Why now</div><ul class="sm" style="padding-left:20px;margin:0">'+
+  '<li>Nothing in this plan needs a system you have not bought or a team you have not met. Phase one starts on what is already running.</li>'+
+  '<li>The order isolates exactly one place to start, so the first ninety days do not need a steering group to begin.</li>'+
+  '<li>Every month it waits spends '+(isU?num(c.perMonth)+" more people":money(c.monthly)+" again")+', on your own figures.</li>'+
+  '<li>And the honest one: your weakest area is '+sc.weakest.score.toFixed(1)+'. That is a reason to start smaller, not a reason to wait, because waiting does not raise it.</li></ul></div>';
+ H+='<div class="box plain"><div class="kick g">The return</div><ul class="sm" style="padding-left:20px;margin:0">'+
+  (isU?'<li>The '+num(c.lost)+' people a year you counted yourself, fewer of them leaving as each phase lands.</li><li>A product where the next thing you build is chosen from where people actually drop off.</li>':
+       '<li>The '+money(c.annual)+' you priced yourself in Part 2, avoided month by month as the phases land.</li><li>The '+num(c.hours)+' hours a year going back into work that produces something.</li>')+
+  '<li>Something somebody else could be handed without also being handed a folder of exceptions.</li>'+
+  '<li>Estimates, from your own figures, never invented.</li></ul></div>';
+ H+='</div>';
+ H+='<p class="sm mut" style="margin-top:18px">If the plan looks right, check the working. Part 5 shows all of it.</p>';
+ return H+'</section>';
+}
+function moveWork(L,area){
+ var qs=L.qs.filter(function(q){return q.area===area.id;}),worst=null,lo=null;
+ qs.forEach(function(q){var an=S.ans[q.id];if(!an)return;if(lo===null||an.v<lo){lo=an.v;worst=q;}});
+ if(!worst)worst=qs[0];
+ return worst.fix.work;
+}
+
+function part5(L,sc,c,isU){
+ var H='<section class="part" id="part5"><div class="pnum">Part 5 &middot; The receipts</div><h2>Where every answer went</h2>';
+ H+='<p class="plede">Every answer changed something in this report. Here is the trace, so you can check the working. If this was forwarded to you: it came from a four minute check answered by a colleague, and everything above traces back to the answers below. Typed answers are quoted word for word, shape what the report says, and never change a score.</p>';
+ var seq=S.seq;
+ seq.forEach(function(it){
+  var q=it.q,an=S.ans[q.id],ty=S.typed[q.id];
+  if(!an&&!ty)return;
+  var route="";
+  if(it.kind==="route")route=q.route;
+  else if(it.kind==="scored"){
+   var a=areaById(L,q.area);
+   route="Scored "+a.name+" at "+(an?an.v.toFixed(1):"nothing")+", shown as its own row in Part 1, and "+(an&&an.v<6.5?"under 6.5, so it has a gap card in Part 3":"at 6.5 or above, so it is not a gap")+".";
+  }else if(it.kind==="money"||it.kind==="vol"){
+   var r=readsFor(q.id);
+   if(q.id==="v3")route="Decides whether Part 2 puts a currency figure on the loss at all. "+(an&&an.v?"You gave a figure, so the optional money block appears alongside the headline.":"You did not, so the report refuses to invent one and the headline stays in people.");
+   else route="One of the figures behind every number in Part 2 and the trajectory in Part 4. Read as "+(an?r.reads(an.v):"a default")+".";
+  }else if(it.kind==="goal")route="Quoted at the top of Part 4. Every phase is filtered through it, and it is the one thing that can change the order.";
+  H+='<div class="trace"><div class="tq">In answer to: '+esc(q.title)+'</div>';
+  if(an)H+='<div class="ta"><span class="tagtiny">TAPPED</span> \u201C'+esc(an.t)+'\u201D</div>';
+  if(ty)H+='<div class="ta"><span class="tagtiny">TYPED</span> \u201C'+esc(ty)+'\u201D <span class="xs mut">quoted, never scored</span></div>';
+  H+='<div class="tr">&rarr; '+esc(route)+'</div></div>';
+ });
+ H+='<p class="sm mut" style="margin-top:14px">Nothing you told us was decorative. If an answer is not listed above, it was not asked.</p>';
+ return H+'</section>';
+}
+
+function appendix(L,sc,c,isU){
+ var items=[
+  ["The Last 20% Check","The free check that comes before anything paid. It scores four areas of how your software actually runs, "+(isU?"counts the people you lose a year":"prices the gap in your own figures")+", and names the part of Tepia that closes each gap. It is not an install and it does not replace an engineer spending a day inside your product."],
+  ["The last twenty percent","The part of a software project that does not demo: whether it holds under load, whether it is safe, whether somebody other than the builder can change it, and whether anybody is keeping it alive. Getting to eighty percent has never been easier. The last twenty is where the cost sits."],
+  ["The five parts","Part 1 diagnoses at area level. Part 2 "+(isU?"counts the loss in people":"prices it in your own numbers")+". Part 3 goes answer by answer and maps every gap to the thing that closes it. Part 4 sequences the plan. Part 5 shows the working."],
+  ["The verdict bands","Held together by people (under 4) means the software runs because specific people keep making it run. Eighty percent there (4 to 6) means it works and your team is absorbing the difference. Nearly finished (6 to 8) means broadly sound with a few gaps still covered by hand. Finished properly (8 or above) means the software carries the work. Your band comes from your weakest area, never averaged up."],
+  ["The four areas",L.areas.map(function(a){return a.name;}).join(", ")+". Each scored 1 to 10 from tapped answers, each with anchors saying what a 1 and a 10 look like, and every answer that fed it shown as its own row."],
+  ["Overall build score","The average of your four area scores, shown as a percentage. It answers how much of the work the software is carrying overall. The verdict deliberately does not use it, because an average hides the one thing slowing everything else down."],
+  ["Painkiller or vitamin","Whether this is costing you now or insuring you for later. The printed rule is in Part 1: a weakest area of 5 or below is a painkiller."],
+  ["A gap","Any single answer that scored under 6.5 of 10. Under 4 is High severity, 4 to 6.5 is Medium. Gaps appear once, in Part 3, each next to the thing that closes it."],
+  ["The order in Part 4","Not a weighted score. It runs from the area holding your single worst answer, with one stated exception: if the outcome you picked is served directly by another area, that area moves to the front and the report says so."],
+  [isU?"The people figure":"Money figures",isU?"Computed only from the two figures you supplied, with the arithmetic printed and both inputs adjustable. No currency value is attached to a lost user unless you supplied one yourself.":"Computed only from the three figures you supplied, with the arithmetic printed and every input adjustable. Bands are read at their midpoint and the read as value is shown. This report invents no money and carries no Tepia prices."],
+  ["The recovery percentage","A planning assumption, not a measured result and not a Tepia claim. It defaults to 30% and is capped at 60%, because Tepia publishes no figure for this and we would rather use a low number of our own than borrow a high one from somewhere else."],
+  ["The reference point","A stated planning value of 6.0 of 10, used so your area scores have something to sit against. It is not a measured industry survey and is never presented as one."],
+  ["Running alongside","Tepia works on what you already have as well as on something new. Where a fix depends on an integration or on access you may not hold, this report says so at that point rather than implying a switch."]
+ ];
+ var H='<section class="part" id="appendix"><div class="pnum">Appendix</div><h2>How to read this report</h2>';
+ H+='<p class="plede">This glossary travels with the report, because reports get forwarded to people who never saw the questions.</p>';
+ items.forEach(function(it){H+='<div class="gloss"><div class="gt">'+esc(it[0])+'</div><div class="gd">'+esc(it[1])+'</div></div>';});
+ return H+'</section>';
+}
+
+function closing(L,sc,c,isU){
+ var H='<div class="closing"><div class="kick" style="color:#7FCEE6">The next step</div>';
+ H+='<h2>A working session, not a sales call</h2>';
+ H+='<p>Your product as it runs today on one side of the table, and the version where the software carries the work on the other. Bring the people who actually build it and support it, not only the person who reports on it. Bring this report.</p>';
+ H+='<p style="margin:0"><strong style="color:#fff">'+(isU?"Every month this waits, about "+num(c.perMonth)+" more people arrive and leave again.":"Every month on the current way of working spends about "+money(c.monthly)+" again.")+'</strong> An estimate, from your own figures.</p>';
+ H+='<div class="actions noprint">';
+ H+='<a class="btn gr" href="https://tepia.co/contact-us/" target="_blank" rel="noopener">Book the working session</a>';
+ H+='<button type="button" class="btn alt" id="dl">Download this report</button>';
+ H+='<button type="button" class="btn alt" id="pr">Print it</button>';
+ H+='<button type="button" class="btn alt" id="em">Email me this report</button>';
+ H+='<button type="button" class="btn alt" id="wa">Send on WhatsApp</button>';
+ H+='<button type="button" class="btn alt" id="again">Start again</button>';
+ H+='</div>';
+ H+='<div class="foot"><span class="ribbon">'+(LIVE.on?"Live build":"Demo preview")+'</span><br><br>';
+ H+='<strong style="color:#fff">Honest by design, even where that costs the sale.</strong> Every figure above is computed from numbers you supplied and every input is adjustable. Scores come only from tapped answers. Typed answers are quoted and never scored. An assumption is labelled as an assumption wherever it appears. No prices for Tepia appear anywhere in this report, and where your own answers say you should not be rebuilding anything this year, the report says that instead of selling you a rebuild.<br><br>';
+ H+='<strong style="color:#fff">What is real in this build and what is not.</strong> Download saves a real copy of this page as it currently stands. Print uses your browser. WhatsApp opens a real share. The booking button opens tepia.co. '+
+  (LIVE.on
+   ? 'Your details reached Tepia\u2019s team when you opened this report.'+(LIVE.email?' A copy has also been emailed to you.':' Email me this report opens a draft in your mail app, because automatic sending is not switched on yet.')
+   : 'Email me this report opens a draft in your mail app. Nothing has been sent anywhere, because this copy is running as a standalone file rather than on a server.')+
+  ' Each completion also produces a short fit read for Tepia\u2019s team, so the next conversation starts from your operation rather than from a blank page.</div>';
+ return H+'</div>';
+}
+
+/* ---------- wiring ---------- */
+function jumpTo(id){var el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+function wireReport(){
+ Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"),function(b){
+  b.addEventListener("click",function(){jumpTo(b.getAttribute("data-jump"));});
+  b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();jumpTo(b.getAttribute("data-jump"));}});
+ });
+ Array.prototype.forEach.call(document.querySelectorAll(".jst"),function(b){
+  b.addEventListener("click",function(){b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")==="true"?"false":"true");});
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-lev]"),function(inp){
+  inp.addEventListener("input",function(){
+   var k=inp.getAttribute("data-lev"),v=Number(inp.value);
+   S.lev[k]=(k==="ret")?v/100:v;
+   var y=window.scrollY;renderReport();window.scrollTo(0,y);
+  });
+ });
+ var d=$("dl");if(d)d.addEventListener("click",download);
+ var p=$("pr");if(p)p.addEventListener("click",function(){window.print();});
+ var e=$("em");if(e)e.addEventListener("click",emailIt);
+ var w=$("wa");if(w)w.addEventListener("click",waIt);
+ var a=$("again");if(a)a.addEventListener("click",function(){S={lane:null,seq:[],step:0,ans:{},typed:{},gate:null,lev:{}};show("home");goTop();});
+}
+function summaryLine(){
+ var L=LANES[S.lane],sc=computeScores(),c=cost(),b=bandFor(sc.weakest.score),isU=(L.unit==="users");
+ return L.n+" for "+(S.gate?S.gate.co:"")+"\nVerdict: "+b.name+" ("+sc.weakest.area.name+" at "+sc.weakest.score.toFixed(1)+" of 10)\n"+
+  (isU?"People lost a year: "+num(c.lost):"Cost of standing still: "+money(c.annual)+" a year")+
+  "\nGaps found: "+gapList().length+"\nFirst move: "+MOVES[L.id][orderedAreas().list[0].id].t;
+}
+function emailIt(){
+ var to=S.gate?S.gate.email:"";
+ window.location.href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent("The Last 20% Check \u2013 your result")+"&body="+encodeURIComponent(summaryLine());
+}
+function waIt(){window.open("https://wa.me/?text="+encodeURIComponent(summaryLine()),"_blank");}
+function download(){
+ var css="";
+ Array.prototype.forEach.call(document.querySelectorAll("style"),function(s){css+=s.textContent;});
+ var clone=$("report").cloneNode(true);
+ Array.prototype.forEach.call(clone.querySelectorAll(".noprint, .lev, .levers"),function(n){n.parentNode.removeChild(n);});
+ var html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Last 20% Check</title><style>'+css+'</style></head><body><div id="report" style="display:block">'+clone.innerHTML+'</div></body></html>';
+ var blob=new Blob([html],{type:"text/html"});
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="Tepia-Last-20-Percent-Check.html";
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+
+/* ---------- init ---------- */
+var inited=false;
+function init(){
+ if(inited)return;inited=true;
+ var lg=$("logo");if(lg){lg.style.webkitMaskImage="url("+LOGO+")";lg.style.maskImage="url("+LOGO+")";}
+ laneCards();
+ initHero();
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cur]"),function(b){
+  b.addEventListener("click",function(){
+   setCur(b.getAttribute("data-cur"));
+   Array.prototype.forEach.call(document.querySelectorAll("[data-cur]"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+   if(S.lane){
+    delete S.lev.rate;
+    if(S.ans.m3){var i=CUR.rates.indexOf(S.ans.m3.v);S.ans.m3={t:"Around "+CUR.sym+CUR.rates[i>-1?i:1]+" an hour",v:CUR.rates[i>-1?i:1],qid:"m3"};}
+    if(S.ans.v3&&S.ans.v3.v){var j=CUR.vals.indexOf(S.ans.v3.v);var nv=CUR.vals[j>-1?j:1];S.ans.v3={t:"Around "+CUR.sym+nv+" a month",v:nv,qid:"v3"};}
+    if($("report").style.display==="block"){var y=window.scrollY;renderReport();window.scrollTo(0,y);}
+    else if($("quiz").style.display==="block"){renderStep();}
+   }
+  });
+ });
+ var sb=$("startbtn"),tb=$("topstart");
+ function toLanes(){show("home");var el=$("lanes");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});}
+ if(sb)sb.addEventListener("click",toLanes);
+ if(tb)tb.addEventListener("click",toLanes);
+ show("home");
+ if(typeof fetch==="function"){
+  try{
+   fetch("/api/config").then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(j&&j.live){LIVE.on=true;LIVE.email=!!j.email;}
+   }).catch(function(){});
+  }catch(e){}
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.__TEPIA__={S:S,LIVE:LIVE,LANES:LANES,init:init,startLane:startLane,renderReport:renderReport,computeScores:computeScores,cost:cost,gapList:gapList,orderedAreas:orderedAreas,setCur:setCur,fitRead:fitRead,moneyQs:moneyQs,BANDS:BANDS,CUR:CUR,bandFor:bandFor};
+</script>
+</body>
+</html>
